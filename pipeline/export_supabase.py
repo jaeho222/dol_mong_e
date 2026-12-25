@@ -1,10 +1,9 @@
 """Supabase(refined.region_metrics, refined.care_points_mat)에서 앱용 CSV를 내보낸다.
 
-사용: python -m data.build.export_supabase
+사용: python pipeline/export_supabase.py
 필요: .env 의 SUPABASE_DB_URL (Supabase 대시보드 → Connect → Session pooler 연결 문자열), `pip install psycopg[binary]`
 
-앱(backend)은 Supabase에 직접 붙지 않고 이 스크립트가 만든 CSV만 읽는다.
-→ 제주빅데이터센터 PC에서도 DB 접속 없이 실행 가능.
+앱은 Supabase에 붙지 않는다. 이 스크립트가 만든 CSV를 backend/seed에 두고 python -m app.seed로 PostgreSQL에 적재한다.
 """
 import csv
 import os
@@ -12,8 +11,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "data" / "processed"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "backend" / "seed"
 
 QUERIES = {
     "region_metrics.csv": """

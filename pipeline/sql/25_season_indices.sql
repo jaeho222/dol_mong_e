@@ -2,7 +2,7 @@
 -- 25_season_indices.sql — 머무는 달에 따라 달라지는 지수 재료
 -- refined.weather_month : 관측소 × 월 — 빨래 잘 마르는 날·강풍 부는 날 비율 (877, 2000~2021)
 -- refined.gyul_month    : 품종 × 월 — 연간 출하량 중 그 달 비중 (855, 2018~2025-03)
--- 앱은 data/processed/weather_month.csv, gyul_month.csv 로 읽는다 (export_supabase.py)
+-- 앱은 backend/seed/weather_month.csv, gyul_month.csv 로 읽는다 (export_supabase.py)
 -- =====================================================================
 
 create or replace function refined.num(t text) returns numeric language sql immutable as $$

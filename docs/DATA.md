@@ -1,8 +1,8 @@
 # region_metrics.csv 스키마
 
-Agent와 계산 도구가 보는 **유일한 데이터 테이블**. 행 = 비교 단위 지역(14곳), 열 = 지표.
-실제 값은 Supabase `refined.region_metrics` view 가 계산하고, `python -m data.build.export_supabase` 가
-`data/processed/region_metrics.csv` 로 내보낸다. 계산식 전체: `supabase/sql/20_region_metrics.sql`.
+추천과 비용 계산이 보는 중심 표. PostgreSQL `region_metrics` 에 들어 있고 원본은 `backend/seed/region_metrics.csv` 다. 행 = 비교 단위 지역(14곳), 열 = 지표.
+실제 값은 Supabase `refined.region_metrics` view 가 계산하고, `python pipeline/export_supabase.py` 가
+`backend/seed/region_metrics.csv` 로 내보낸다. 계산식 전체: `pipeline/sql/20_region_metrics.sql`.
 데이터 번호 ↔ 이름 매칭과 받지 않은 데이터의 사유: `docs/DATA_CATALOG.md`.
 
 **권역 판별 방법**: 주소·읍면동 이름은 키워드 표(`refined.region_keyword`)로 14개 권역에 배정한다.
@@ -45,7 +45,7 @@ Agent와 계산 도구가 보는 **유일한 데이터 테이블**. 행 = 비교
 | rent_samples | rent_index 계산에 쓴 실거래 건수 | 국토부 |
 | weather_station | 기온·일조에 쓴 관측소 | 877 |
 
-## 재미 지수 (backend/tools/region.py `FUN_INDICES`)
+## 재미 지수 (backend/app/engine/region.py `FUN_INDICES`)
 
 추천 순위에는 넣지 않고 결과(`fun_scores`)에 따로 붙인다. 점수는 14개 권역 안에서의 **순위 기반 0~1**
 (제일 낮은 곳 0, 제일 높은 곳 1) — 안덕 렌터카 지수(3.96)처럼 한 곳이 튀어도 나머지가 한쪽에 몰리지 않게.
@@ -58,7 +58,7 @@ Agent와 계산 도구가 보는 **유일한 데이터 테이블**. 행 = 비교
 | 🍜 노포 | `nopo_ratio`(20년 이상) 순위 | 830 신규 개업률과 r=−0.72(오래된 가게 많은 곳 = 새 가게 적음) | 2000년 기준: 순위는 거의 같지만(r=0.94) 개업률과의 관계가 약함(r=−0.57) |
 | ☕ 요즘 뜨는 | `new_biz_rate` 순위 | 노포 지수와 반대 방향(r=−0.72)으로 일관됨 | – |
 
-### 화면에 띄우는 기준 (backend/tools/indices.py)
+### 화면에 띄우는 기준 (backend/app/engine/indices.py)
 
 동네 지수는 항상 다 보여주지 않고, **눈에 띄는 차이가 있을 때만** 결과(`indices`)에 넣는다.
 
@@ -83,17 +83,17 @@ Agent와 계산 도구가 보는 **유일한 데이터 테이블**. 행 = 비교
 
 한계: 렌터카는 2021 하반기 토요일 위주, 사업체 생멸은 2023년까지, 인구는 2025-10 한 달. 화면에 기준 시점을 같이 표시할 것.
 
-**세심 포인트 지점**: `refined.care_points_mat` (내보내면 `data/processed/care_points.csv`)
+**세심 포인트 지점**: `refined.care_points_mat` (내보내면 `backend/seed/care_points.csv`)
 — 방범 CCTV(846), 클린하우스(1335), 교통사고 다발지(863), 오름(811), 박물관(812), 캠핑장(810), 약국·편의점(793). 모두 위경도 포함.
 환경소음(1352)은 TM 좌표의 원점을 확인하지 못해 지점에서 제외했다.
 
 ## 컬럼 추가 체크리스트
-1. CSV에 컬럼 추가 (sample + build 스크립트)
-2. `backend/tools/data_loader.py` 의 `REQUIRED_COLUMNS`
-3. 점수에 쓰면 `backend/tools/region.py` 의 `FACTORS` / `_badges`
+1. CSV에 컬럼 추가 (`backend/seed` 와 `pipeline/sql`)
+2. `backend/app/models.py` 의 `RegionMetric` 과 Alembic 마이그레이션
+3. 점수에 쓰면 `backend/app/engine/region.py` 의 `FACTOR_PARTS` / `_badges`
 4. 이 표에 한 줄
 
-## 추천 점수 (backend/tools/region.py)
+## 추천 점수 (backend/app/engine/region.py)
 
 점수 = 항목별 점수(0~1)의 가중평균. 항목 = 💰비용 + 생활환경 8가지.
 
@@ -118,8 +118,8 @@ Agent와 계산 도구가 보는 **유일한 데이터 테이블**. 행 = 비교
 고치기 전에는 '차 없음+아이+조용'도 14/14로 순위가 그대로였다. 지금은 같은 조건이 6/14,
 priorities 를 주면 0~3/14 (예: 교통·의료·생활편의 → 원도심·서귀포 동지역·신도심, 조용함·자연·비용 → 남원·원도심·표선).
 
-## 한 달 살기 리허설 (`backend/tools/rehearsal.py`, `data/processed/region_places.csv`)
-동네별 실제 장소 이름만 쓴다 (`supabase/sql/28_region_places.sql`).
+## 한 달 살기 리허설 (`backend/app/engine/rehearsal.py`, `backend/seed/region_places.csv`)
+동네별 실제 장소 이름만 쓴다 (`pipeline/sql/28_region_places.sql`).
 | 종류 | 출처 | 고르는 기준 |
 |---|---|---|
 | 카페·식당 | 906 구글 음식점 리뷰 × 780 음식점 목록 | 리뷰 20건 이상, 평점순 상위 4 (이름에 카페·커피·베이커리 등 → 카페) |
@@ -133,7 +133,7 @@ priorities 를 주면 0~3/14 (예: 교통·의료·생활편의 → 원도심·�
 예산 때문에 빠진 동네 중 점수 상위 3곳에 대해 `suggest_savings`(렌터카→버스, 입도 달 바꾸기 등)를 돌려
 초과분 이상 줄어드는 방법만 보여준다. 예산을 얼마 늘리면 몇 곳이 들어오는지도 같이 계산.
 
-## 돌몽이 상담 (`backend/agent/consult.py`) — LLM 없이 규칙 + 데이터
+## 돌몽이 상담 (`backend/app/consult/rules.py`) — LLM 없이 규칙 + 데이터
 질문 → 정규식 분류(INTENTS, 위에서부터 먼저 맞는 것) → 계산식·데이터로 답 → 출처 표시. 데이터 밖 질문은 120만덕콜센터 안내.
 | 분류 | 답의 근거 |
 |---|---|

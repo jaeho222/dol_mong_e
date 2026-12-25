@@ -1,6 +1,6 @@
 # 비용 추정 모델
 
-코드: `backend/tools/cost.py` (단가는 전부 `COST` 딕셔너리 한 곳에)
+코드: `backend/app/engine/cost.py` (단가는 전부 `COST` 딕셔너리 한 곳에)
 
 ## 공식
 

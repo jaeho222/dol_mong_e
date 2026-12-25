@@ -122,7 +122,7 @@ function Sources({ rows, usedFor }: { rows: Method["sources"]; usedFor?: boolean
             <tr key={`${s.hub_no}${s.name}`} className="border-b border-line align-top">
               <td className="py-2 tabular-nums">
                 {s.hub_no ? (
-                  <a href={`https://jejudatahub.net/data/view/data/${s.hub_no}`} target="_blank" rel="noopener" className="text-moss underline underline-offset-3" aria-label={`제주데이터허브 ${s.hub_no}번`}>
+                  <a href={`https://jejudatahub.net/data/view/data/${s.hub_no}`} target="_blank" rel="noopener" className="text-moss underline underline-offset-3">
                     {s.hub_no}
                   </a>
                 ) : (

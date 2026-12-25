@@ -234,7 +234,7 @@ export default function Planner({ initial, initialSelected, initialRehearsal, ph
           <ul className="grid grid-cols-4 items-end gap-3 text-center text-[13px] text-mute">
             {([["front", "앞"], ["three4", "비스듬히"], ["side", "옆"], ["back", "뒤"]] as const).map(([pose, name]) => (
               <li key={pose}>
-                <img src={POSE[pose]} alt="" loading="lazy" className="dolmong mx-auto mb-1.5 max-h-36" />
+                <img src={POSE[pose]} alt="" className="dolmong mx-auto mb-1.5 max-h-36" />
                 {name}
               </li>
             ))}

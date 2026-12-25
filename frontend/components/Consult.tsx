@@ -145,7 +145,7 @@ export default function Consult({ region, conditions, open, nudge, names, onOpen
   }
 
   return (
-    <aside
+    <div
       role="dialog"
       aria-label="돌몽이 상담"
       onKeyDown={(e) => e.key === "Escape" && toggle(false)}
@@ -200,7 +200,7 @@ export default function Consult({ region, conditions, open, nudge, names, onOpen
         </div>
         <p className="mt-2 text-xs text-mute">숫자와 장소는 비용 계산식과 공공데이터에서만 가져와요. 데이터에 없는 것은 문의처를 알려드려요.</p>
       </form>
-    </aside>
+    </div>
   );
 }
 

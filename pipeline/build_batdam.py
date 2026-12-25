@@ -1,5 +1,5 @@
-"""제주 밭담(현무암 돌담) 띠 그림을 만든다 → frontend/assets/batdam.svg
-가로로 이어 붙여도 이음새가 안 보이게 양 끝 돌을 맞춘다. 사용: python scripts/build_batdam.py
+"""제주 밭담(현무암 돌담) 띠 그림을 만든다 → frontend/public/batdam.svg
+가로로 이어 붙여도 이음새가 안 보이게 양 끝 돌을 맞춘다. 사용: python pipeline/build_batdam.py
 """
 import math
 import random
@@ -65,6 +65,6 @@ row(98, 40, -10)
 row(64, 36, 18)
 row(36, 30, -4, gap=26)  # 윗줄은 듬성듬성
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{"".join(out)}</svg>'
-p = Path(__file__).resolve().parents[1] / "frontend" / "assets" / "batdam.svg"
+p = Path(__file__).resolve().parents[1] / "frontend" / "public" / "batdam.svg"
 p.write_text(svg, encoding="utf-8")
 print(p.name, len(svg) // 1024, "KB")

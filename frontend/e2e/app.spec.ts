@@ -58,7 +58,7 @@ test("조건을 바꾸면 다시 계산하고 무엇이 달라졌는지 알려 �
   await expect(page).toHaveURL(/car=no/);
   await page.getByRole("button", { name: "자연 환경", exact: true }).click();
   await expect(page).toHaveURL(/first=/);
-  await expect(page.getByRole("button", { name: "자연 환경, 1번째로 중요" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: /자연 환경 1 ?번째로 중요/ })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("문장으로 적은 조건만 채운다", async ({ page }) => {
@@ -85,7 +85,7 @@ test("동네를 고르고 계산 근거를 펼친다", async ({ page }) => {
   await expect(detail.getByRole("heading", { name: "애월읍", exact: true })).toBeVisible();
   await detail.getByRole("button", { name: "숙소 근거 보기" }).click();
   await expect(detail).toContainText("권역 월 기준가");
-  await page.getByRole("button", { name: /\d+위 성산읍/ }).click();
+  await page.getByRole("button", { name: /^\d+ ?위 성산읍/ }).click();
   await expect(page.getByRole("region", { name: "성산읍 자세히" })).toBeVisible();
   await expect(page).toHaveURL(/region=seongsan/);
 });

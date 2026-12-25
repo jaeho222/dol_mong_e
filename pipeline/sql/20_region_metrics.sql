@@ -1,7 +1,7 @@
 -- =====================================================================
 -- 20_region_metrics.sql
 -- raw/refined 데이터로 앱이 읽는 region_metrics(14개 권역 × 지표)를 계산한다.
--- 결과: refined.region_metrics (view)  →  data/build/export_supabase.py 가 CSV로 저장
+-- 결과: refined.region_metrics (view)  →  pipeline/export_supabase.py 가 CSV로 저장
 -- 컬럼 정의·한계는 docs/DATA.md
 -- =====================================================================
 
@@ -207,4 +207,4 @@ left join refined.m_weather w using (region_id)
 left join refined.m_crowd cr using (region_id)
 left join refined.m_odor od using (region_id)
 left join refined.m_extra ex using (region_id);
-comment on view refined.region_metrics is '앱용 권역 지표(14행). data/build/export_supabase.py 로 data/processed/region_metrics.csv 생성';
+comment on view refined.region_metrics is '앱용 권역 지표(14행). pipeline/export_supabase.py 로 backend/seed/region_metrics.csv 생성';

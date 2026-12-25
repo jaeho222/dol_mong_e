@@ -22,23 +22,12 @@ export default function RegionDetail({ region: r, conditions: c, rank, total, re
   const tips = INDICES.filter(([key]) => r.indices[key]);
   return (
     <>
-      <div className="grid gap-9 @4xl:grid-cols-[1.1fr_1fr]">
+      <div className="grid gap-x-9 gap-y-5 @4xl:grid-cols-[1.1fr_1fr] @4xl:grid-rows-[auto_1fr]">
         <div>
           <Photo photo={photo} alt={photo?.place} className="aspect-[16/10] w-full rounded-xl" />
           {photo && <Credit photo={photo} className="mt-1.5 text-mute" />}
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-raised px-4 py-4">
-            <img src={left !== null && left < 0 ? POSE.calc : POSE.done} alt="" className="dolmong h-16" />
-            <div>
-              <h3 className="text-[13px] font-bold text-moss">돌몽이 한마디</h3>
-              {dolmongSays(r, rank, total).map((line) => (
-                <p key={line} className="mt-0.5 font-voice text-[17px]">
-                  <Rich text={line} />
-                </p>
-              ))}
-            </div>
-          </div>
         </div>
-        <div>
+        <div className="@4xl:row-span-2">
           <p className="text-sm text-mute">{r.zone}, {traitName(r)}</p>
           <h2 className="font-voice text-[34px] leading-tight">{r.name}</h2>
           <p className="mt-1.5 text-soft">
@@ -78,6 +67,17 @@ export default function RegionDetail({ region: r, conditions: c, rank, total, re
             <p className="mt-3 text-[13px] text-mute">계산에 넣은 가정: {r.cost.assumptions.slice(1).join(", ")}</p>
           )}
         </div>
+          <div className="flex self-start @4xl:col-start-1 items-start gap-3 rounded-xl border border-line bg-raised px-4 py-4">
+            <img src={left !== null && left < 0 ? POSE.calc : POSE.done} alt="" className="dolmong h-16" />
+            <div>
+              <h3 className="text-[13px] font-bold text-moss">돌몽이 한마디</h3>
+              {dolmongSays(r, rank, total).map((line) => (
+                <p key={line} className="mt-0.5 font-voice text-[17px]">
+                  <Rich text={line} />
+                </p>
+              ))}
+            </div>
+          </div>
       </div>
 
       <div className="mt-11 grid gap-9 @4xl:grid-cols-3">

@@ -143,7 +143,7 @@ export default function SearchBox({ value: c, onChange, onSubmit }: Props) {
           <p aria-hidden className="mb-2.5 font-bold">
             가장 중요한 것 3가지 <span className="text-[13px] font-normal text-mute">누른 순서대로 중요하게 봐요</span>
           </p>
-          <div className="grid grid-cols-3 gap-1.5 @4xl:grid-cols-9">
+          <div className="grid grid-cols-3 gap-1.5 @3xl:grid-cols-5 @5xl:grid-cols-9">
             {PRIORITIES.map((p) => {
               const order = c.priorities.indexOf(p.key) + 1;
               return (
@@ -151,7 +151,6 @@ export default function SearchBox({ value: c, onChange, onSubmit }: Props) {
                   key={p.key}
                   type="button"
                   aria-pressed={order > 0}
-                  aria-label={order ? `${p.label}, ${order}번째로 중요` : p.label}
                   disabled={!order && c.priorities.length === 3}
                   onClick={() => toggle(p.key)}
                   className={`relative flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border text-sm font-semibold ${
@@ -163,6 +162,7 @@ export default function SearchBox({ value: c, onChange, onSubmit }: Props) {
                   {order > 0 && (
                     <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-moss-fill text-xs text-on-moss">
                       {order}
+                      <span className="sr-only">번째로 중요</span>
                     </span>
                   )}
                 </button>

@@ -20,7 +20,7 @@ class Conditions:
     budget_total: int | None = None  # 총 예산(만원). None이면 필터 안 함
     with_kids: bool = False
     remote_work: bool = False
-    with_pet: bool = False  # TODO[DATA]: 반려동물 동반 가능 숙소 데이터 생기면 반영
+    with_pet: bool = False  # 동물병원 수만 보여 준다. 동반 가능한 숙소 데이터는 없다
     prefer_quiet: bool = False
     regions: list[str] = field(default_factory=list)  # 특정 지역만 비교하고 싶을 때 region_id 목록
     # 사용자가 고른 '가장 중요한 것' 최대 3개, 중요한 순서대로. 값은 region.PRIORITY_KEYS
