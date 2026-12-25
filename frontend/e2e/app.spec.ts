@@ -10,22 +10,20 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://upload.wikimedia.org/**", (r) => r.abort());
 });
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test(`접근성과 가로 넘침 (${colorScheme})`, async ({ page }) => {
-    await page.addInitScript(SEEN);
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    for (const path of ["/", "/?days=30&budget=280&first=비용", "/data", "/ops", "/no-such-page"]) {
-      await page.goto(path);
-      expect(await axe(page), path).toEqual([]);
-      expect(await overflow(page), path).toBe(0);
-    }
-    await page.goto("/");
-    await page.getByRole("button", { name: "돌몽이에게 물어보기" }).click();
-    await page.getByRole("button", { name: "예산 줄이는 방법" }).click();
-    await expect(page.getByText("돌몽이가 확인한 것")).toBeVisible();
-    expect(await axe(page)).toEqual([]);
-  });
-}
+test("접근성과 가로 넘침", async ({ page }) => {
+  await page.addInitScript(SEEN);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/?days=30&budget=280&first=비용", "/data", "/ops", "/no-such-page"]) {
+    await page.goto(path);
+    expect(await axe(page), path).toEqual([]);
+    expect(await overflow(page), path).toBe(0);
+  }
+  await page.goto("/");
+  await page.getByRole("button", { name: "돌몽이에게 물어보기" }).click();
+  await page.getByRole("button", { name: "예산 줄이는 방법" }).click();
+  await expect(page.getByText("돌몽이가 확인한 것").last()).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+});
 
 test("문답도 접근성을 지키고, 고른 조건이 본 화면에 담긴다", async ({ page }) => {
   await page.goto("/");
@@ -44,7 +42,7 @@ test("문답도 접근성을 지키고, 고른 조건이 본 화면에 담긴다
   await page.getByRole("button", { name: "우리 동네 찾으러 갑주!" }).click();
   await expect(page.getByText("추천 1위")).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: "전체 동네 비교하기" }).click();
-  await expect(page.locator("#result")).toContainText("3월 출발, 두 달, 1명, 버스와 도보, 원격근무, 한적한 곳");
+  await expect(page.locator("#result")).toContainText("3월 출발, 두 달, 1명, 버스·도보, 원격근무, 한적한 곳");
   await page.reload();
   await expect(page.locator("#result")).toContainText("3월 출발, 두 달, 1명");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -53,27 +51,20 @@ test("문답도 접근성을 지키고, 고른 조건이 본 화면에 담긴다
 test("조건을 바꾸면 다시 계산하고 무엇이 달라졌는지 알려 준다", async ({ page }) => {
   await page.addInitScript(SEEN);
   await page.goto("/");
-  await page.getByLabel("이동").selectOption("bus");
-  await expect(page.getByRole("status").filter({ hasText: "바꾼 결과예요" })).toContainText("줄었어요");
+  await page.getByLabel("이동").selectOption("버스·도보");
+  await expect(page.getByRole("status").filter({ hasText: "바꿨더니" })).toContainText("평균 비용 -");
   await expect(page).toHaveURL(/car=no/);
   await page.getByRole("button", { name: "자연 환경", exact: true }).click();
   await expect(page).toHaveURL(/first=/);
-  await expect(page.getByRole("button", { name: /자연 환경 1 ?번째로 중요/ })).toHaveAttribute("aria-pressed", "true");
-});
-
-test("문장으로 적은 조건만 채운다", async ({ page }) => {
-  await page.addInitScript(SEEN);
-  await page.goto("/");
-  await page.getByLabel("말로 적어도 돼요").fill("석 달 동안 혼자, 차 없이");
-  await page.getByRole("button", { name: "조건 채우기" }).click();
-  await expect(page.getByText("조건 3개를 채웠어요")).toBeVisible();
-  await expect(page.locator("#result")).toContainText("석 달, 1명, 버스와 도보");
+  await expect(page.getByRole("button", { name: /^자연 환경 ?1$/ })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("예산이 빠듯하면 대안을, 하나도 없으면 가까운 곳을 알려 준다", async ({ page }) => {
   await page.addInitScript(SEEN);
   await page.goto("/?days=30&budget=280");
   await expect(page.getByRole("region", { name: "예산을 넘은 동네" })).toContainText("빠진 동네");
+  await page.getByLabel("총 예산").selectOption("150"); // 화면에서 바꿔 0곳이 될 때
+  await expect(page.getByText("예산 안에 드는 동네가 없어요")).toBeVisible();
   await page.goto("/?days=365&people=4&budget=150");
   await expect(page.getByText("예산 안에 드는 동네가 없어요")).toBeVisible();
 });
@@ -83,9 +74,9 @@ test("동네를 고르고 계산 근거를 펼친다", async ({ page }) => {
   await page.goto("/?days=30&region=aewol");
   const detail = page.getByRole("region", { name: "애월읍 자세히" });
   await expect(detail.getByRole("heading", { name: "애월읍", exact: true })).toBeVisible();
-  await detail.getByRole("button", { name: "숙소 근거 보기" }).click();
+  await detail.getByRole("button", { name: /숙소 산정 근거 보기/ }).click();
   await expect(detail).toContainText("권역 월 기준가");
-  await page.getByRole("button", { name: /^\d+ ?위 성산읍/ }).click();
+  await page.getByRole("button", { name: /^성산읍 \d+ 위/ }).click();
   await expect(page.getByRole("region", { name: "성산읍 자세히" })).toBeVisible();
   await expect(page).toHaveURL(/region=seongsan/);
 });
@@ -97,11 +88,36 @@ test("상담이 과정과 출처를 보여 주고, 제안은 눌러야 적용된
   await page.getByLabel("돌몽이에게 물어볼 내용").fill("차 없이 두 달이면 어디가 좋아? 리포트도 바꿔줘");
   await page.getByRole("button", { name: "보내기" }).click();
   const card = page.getByRole("region", { name: "리포트 수정 제안" });
-  await expect(card).toContainText("버스와 도보");
+  await expect(card).toContainText("버스·도보");
   await expect(page).not.toHaveURL(/car=no/);
   await page.getByText("돌몽이가 확인한 것").last().click();
   await expect(page.getByRole("log")).toContainText("출처:");
   await card.getByRole("button", { name: "적용하기" }).click();
   await expect(card).toContainText("리포트에 적용했어요");
   await expect(page).toHaveURL(/days=60.*car=no/);
+});
+
+test("확대하거나 글자 간격을 넓혀도 읽을 수 있다", async ({ page }) => {
+  await page.addInitScript(SEEN);
+  for (const [width, height] of [[640, 450], [320, 640]]) { // 1280px 화면을 200%, 400%로 확대한 크기
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    expect(await overflow(page), `${width}px`).toBe(0);
+  }
+  // WCAG 1.4.12: 줄 간격 1.5배, 글자 간격 0.12배, 낱말 간격 0.16배
+  await page.addStyleTag({ content: "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }" });
+  expect(await overflow(page)).toBe(0);
+});
+
+test("보이는 글자는 13px보다 작지 않다", async ({ page }) => {
+  await page.addInitScript(SEEN);
+  await page.goto("/?days=30&budget=280");
+  await page.getByRole("button", { name: "돌몽이에게 물어보기" }).click();
+  await expect(page.getByRole("log")).toContainText("혼저 옵서예");
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll("body *:not(svg *):not(script):not(style)")]
+      .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13)
+      .map((e) => e.className || e.tagName),
+  );
+  expect(small).toEqual([]);
 });

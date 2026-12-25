@@ -20,7 +20,7 @@ export default function BudgetOptions({ options, excluded }: { options: BudgetAl
             <div className="ba-head">
               <b>{i.name}</b>{" "}
               <span>
-                {i.score}점 · {won(i.total)} (예산 +{i.over.toLocaleString()}만)
+                {i.score}점 · {won(i.total)} (예산 +{won(i.over)})
               </span>
             </div>
             {i.fixes.length ? (

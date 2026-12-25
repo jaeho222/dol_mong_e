@@ -111,7 +111,7 @@ function Moved({ before, id, rank, total }: { before: Before | null; id: string;
   return (
     <>
       {up !== 0 && <em className={`dl ${up > 0 ? "up" : "down"}`}>{up > 0 ? "▲" : "▼"}{Math.abs(up)}</em>}
-      {cost !== 0 && <em className={`dl ${cost < 0 ? "up" : "down"}`}>{cost > 0 ? "+" : ""}{cost.toLocaleString()}만</em>}
+      {cost !== 0 && <em className={`dl ${cost < 0 ? "up" : "down"}`}>{cost > 0 ? "+" : ""}{cost.toLocaleString()}만 원</em>}
     </>
   );
 }

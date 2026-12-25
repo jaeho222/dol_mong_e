@@ -44,13 +44,13 @@ export default async function OpsPage() {
         </p>
       )}
 
-      <h2 className="mt-10 text-lg font-bold">오늘 쓴 AI 비용</h2>
+      <h2 className="mt-10 text-lg">오늘 쓴 AI 비용</h2>
       <p className="mt-1">
         <b>{usd(o.spent_today_usd)}</b> 썼어요. {usd(o.daily_budget_usd)}에 닿으면 규칙으로만 답해요.
       </p>
       <progress value={o.spent_today_usd} max={o.daily_budget_usd} aria-label="오늘 예산 사용량" className="mt-2 h-3 w-full max-w-xl accent-moss" />
 
-      <h2 className="mt-10 text-lg font-bold">단계별 AI 호출</h2>
+      <h2 className="mt-10 text-lg">단계별 AI 호출</h2>
       {o.stages.length === 0 ? (
         <p className="mt-3 rounded-lg bg-panel p-5 text-soft">아직 호출 기록이 없어요. API 키를 넣고 자유롭게 질문하면 단계별 비용과 응답 시간이 여기에 쌓여요.</p>
       ) : (

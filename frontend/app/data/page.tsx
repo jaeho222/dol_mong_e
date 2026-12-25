@@ -29,7 +29,7 @@ export default async function DataPage() {
       </div>
 
       <section className="mt-8 rounded-xl border border-line bg-panel px-5 py-4">
-        <h2 className="font-bold">먼저 알아 두세요</h2>
+        <h2 className="text-lg">먼저 알아 두세요</h2>
         <ul className="mt-1.5 grid list-disc gap-1 pl-5">
           {m.limits.map((l) => (
             <li key={l}>{l}</li>

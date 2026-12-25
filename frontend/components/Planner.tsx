@@ -136,7 +136,9 @@ export default function Planner({ initial, initialSelected, initialRehearsal, ph
             />
           </div>
           <p className="credit wrap">
-            <Credit photo={photo} />
+            <span>
+              <Credit photo={photo} />
+            </span>
           </p>
           <div className="hero-wall" aria-hidden />
         </section>
