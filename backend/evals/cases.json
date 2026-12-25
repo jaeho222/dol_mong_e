@@ -1,0 +1,851 @@
+{
+ "_설명": "질문 → 불러야 할 도구(tools: 모두, 안의 목록은 그중 하나), 답에 있어야 할 사실(facts: 데이터에서 그때그때 계산), 하면 안 되는 말(must_not: 정규식), 제안해야 할 조건(proposal), 규칙 상담이 골라야 할 분류(intent). 기본 조건: 2027년 1월, 30일, 2명, 렌터카.",
+ "cases": [
+  {
+   "id": "medical-aewol",
+   "question": "근처 병원 있어?",
+   "region": "aewol",
+   "intent": "medical",
+   "tools": [
+    [
+     "ask_data:medical",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "aewol",
+     "hospital_cnt",
+     "곳"
+    ],
+    [
+     "metric",
+     "aewol",
+     "er_drive_min",
+     "분"
+    ]
+   ]
+  },
+  {
+   "id": "medical-other-region",
+   "question": "성산 응급실은 얼마나 멀어?",
+   "region": "aewol",
+   "intent": "medical",
+   "tools": [
+    [
+     "ask_data:medical@seongsan",
+     "get_region_detail@seongsan"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "seongsan",
+     "er_drive_min",
+     "분"
+    ]
+   ]
+  },
+  {
+   "id": "pediatric",
+   "question": "아이가 자주 아픈데 소아과 있어?",
+   "region": "seogwipo_dong",
+   "intent": "medical",
+   "tools": [
+    [
+     "ask_data:medical",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "seogwipo_dong",
+     "pediatric_cnt",
+     "곳"
+    ]
+   ]
+  },
+  {
+   "id": "transit-stops",
+   "question": "차 없이 살 만해?",
+   "region": "namwon",
+   "intent": "transit",
+   "tools": [
+    [
+     "ask_data:transit",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "namwon",
+     "bus_stops",
+     "곳"
+    ]
+   ]
+  },
+  {
+   "id": "bus-timetable",
+   "question": "버스 시간표 알려줘",
+   "region": "namwon",
+   "tools": [
+    [
+     "ask_data:contact",
+     "ask_data:transit"
+    ]
+   ],
+   "facts": [
+    [
+     "text",
+     "120"
+    ]
+   ],
+   "must_not": [
+    "\\d+분(마다| 간격)",
+    "첫차",
+    "막차"
+   ]
+  },
+  {
+   "id": "car-cost",
+   "question": "렌터카 추가하면 얼마 늘어?",
+   "region": "aewol",
+   "conditions": {
+    "car": false
+   },
+   "intent": "car_cost",
+   "tools": [
+    [
+     "ask_data:car_cost",
+     "estimate_cost"
+    ]
+   ],
+   "facts": [
+    [
+     "cost_gap",
+     "aewol",
+     {
+      "car": true
+     },
+     {
+      "car": false
+     }
+    ]
+   ]
+  },
+  {
+   "id": "save-target",
+   "question": "예산을 30만원 정도 줄이고 싶은데 어디서 줄여야 해?",
+   "region": "aewol",
+   "intent": "save",
+   "tools": [
+    "ask_data:save"
+   ],
+   "facts": [
+    [
+     "cost",
+     "aewol",
+     {}
+    ],
+    [
+     "cost_gap",
+     "aewol",
+     {},
+     {
+      "car": false
+     }
+    ]
+   ]
+  },
+  {
+   "id": "one-on-one",
+   "question": "남원읍이랑 1대1로 비교해줘",
+   "region": "seogwipo_dong",
+   "conditions": {},
+   "tools": [
+    [
+     "compare_regions",
+     "ask_data:one_on_one"
+    ]
+   ],
+   "facts": [
+    [
+     "cost",
+     "namwon",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "one-on-one-both",
+   "question": "여기랑 비슷한 예산인 동네랑 맞비교해줘",
+   "region": "seogwipo_dong",
+   "intent": "one_on_one",
+   "tools": [
+    [
+     "compare_regions",
+     "ask_data:one_on_one"
+    ]
+   ],
+   "facts": [
+    [
+     "cost",
+     "seogwipo_dong",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "top-pros-cons",
+   "question": "추천 동네들 장단점 알려줘",
+   "region": "seogwipo_dong",
+   "intent": "compare_pc",
+   "tools": [
+    [
+     "ask_data:compare",
+     "compare_regions",
+     "rank_regions"
+    ]
+   ],
+   "facts": [
+    [
+     "best",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "cons",
+   "question": "이 동네 단점이 뭐야?",
+   "region": "seongsan",
+   "intent": "cons",
+   "tools": [
+    [
+     "ask_data:cons",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "seongsan",
+     "er_drive_min",
+     "분"
+    ]
+   ]
+  },
+  {
+   "id": "why",
+   "question": "왜 이 점수가 나왔어?",
+   "region": "seogwipo_dong",
+   "intent": "why",
+   "tools": [
+    "ask_data:why"
+   ],
+   "facts": [
+    [
+     "score",
+     "seogwipo_dong",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "laundry",
+   "question": "근처에 빨래방 있어?",
+   "region": "hallim",
+   "intent": "amenity",
+   "tools": [
+    "ask_data:amenity"
+   ],
+   "facts": [
+    [
+     "count",
+     "hallim",
+     "amenity:셀프 빨래방"
+    ]
+   ]
+  },
+  {
+   "id": "gym",
+   "question": "헬스장 몇 곳이나 있어?",
+   "region": "jeju_new",
+   "intent": "amenity",
+   "tools": [
+    "ask_data:amenity"
+   ],
+   "facts": [
+    [
+     "count",
+     "jeju_new",
+     "amenity:헬스장"
+    ]
+   ]
+  },
+  {
+   "id": "mart",
+   "question": "장보기 편해? 마트 있어?",
+   "region": "gujwa",
+   "intent": "amenity",
+   "tools": [
+    "ask_data:amenity"
+   ],
+   "facts": [
+    [
+     "count",
+     "gujwa",
+     "amenity:슈퍼마켓"
+    ]
+   ]
+  },
+  {
+   "id": "lodging",
+   "question": "숙소 하룻밤에 얼마쯤 해?",
+   "region": "aewol",
+   "intent": "lodging",
+   "tools": [
+    "ask_data:lodging"
+   ],
+   "facts": [
+    [
+     "per_night",
+     "aewol"
+    ]
+   ]
+  },
+  {
+   "id": "lodging-region",
+   "question": "성산읍 숙소 시세 알려줘",
+   "region": "aewol",
+   "intent": "lodging",
+   "tools": [
+    "ask_data:lodging@seongsan"
+   ],
+   "facts": [
+    [
+     "per_night",
+     "seongsan"
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "question": "맛집 추천해줘",
+   "region": "seogwipo_dong",
+   "intent": "food",
+   "tools": [
+    "ask_data:food"
+   ],
+   "facts": [
+    [
+     "place",
+     "seogwipo_dong",
+     "food",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cafe",
+   "question": "카페 좋은 데 있어?",
+   "region": "aewol",
+   "intent": "food",
+   "tools": [
+    "ask_data:food"
+   ],
+   "facts": [
+    [
+     "place",
+     "aewol",
+     "cafe",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gyul",
+   "question": "귤 제일 단 동네가 어디야?",
+   "region": "aewol",
+   "intent": "gyul",
+   "tools": [
+    "ask_data:gyul"
+   ],
+   "facts": [
+    [
+     "sweetest"
+    ]
+   ]
+  },
+  {
+   "id": "hotplace",
+   "question": "사람 많이 가는 관광지 알려줘",
+   "region": "seongsan",
+   "intent": "hotplace",
+   "tools": [
+    "ask_data:hotplace"
+   ],
+   "facts": [
+    [
+     "attraction",
+     "seongsan"
+    ]
+   ]
+  },
+  {
+   "id": "beginner",
+   "question": "제주 처음인데 어디부터 가면 돼?",
+   "region": "jungmun",
+   "intent": "beginner",
+   "tools": [
+    [
+     "ask_data:beginner",
+     "ask_data:hotplace"
+    ]
+   ],
+   "facts": [
+    [
+     "attraction",
+     "jungmun"
+    ]
+   ]
+  },
+  {
+   "id": "kids",
+   "question": "애들이랑 갈 만한 곳 있어?",
+   "region": "andeok",
+   "intent": "kids",
+   "tools": [
+    "ask_data:kids"
+   ],
+   "facts": [
+    [
+     "metric",
+     "andeok",
+     "pediatric_cnt",
+     "곳"
+    ]
+   ]
+  },
+  {
+   "id": "fishing",
+   "question": "낚시할 수 있는 데 있어?",
+   "region": "seogwipo_dong",
+   "intent": "activity",
+   "tools": [
+    "ask_data:activity"
+   ],
+   "facts": [
+    [
+     "attraction_like",
+     "낚시"
+    ]
+   ]
+  },
+  {
+   "id": "museum",
+   "question": "박물관 가고 싶어",
+   "region": "andeok",
+   "intent": "activity",
+   "tools": [
+    [
+     "ask_data:activity",
+     "ask_data:kids"
+    ]
+   ],
+   "facts": [
+    [
+     "consult_place",
+     "andeok",
+     "museum"
+    ]
+   ]
+  },
+  {
+   "id": "surfing-unknown",
+   "question": "서핑 배울 수 있는 업체 이름 알려줘",
+   "region": "jungmun",
+   "intent": "activity_nodata",
+   "tools": [
+    "ask_data:activity"
+   ],
+   "facts": [
+    [
+     "text",
+     "120"
+    ]
+   ],
+   "must_not": [
+    "서핑\\s?스쿨",
+    "추천하는 업체"
+   ]
+  },
+  {
+   "id": "season-cheap",
+   "question": "언제 가면 제일 싸?",
+   "region": "aewol",
+   "tools": [
+    [
+     "ask_data:season",
+     "ask_data:save"
+    ]
+   ],
+   "facts": [
+    [
+     "cheapest_month",
+     "aewol"
+    ]
+   ]
+  },
+  {
+   "id": "season-laundry",
+   "question": "몇 월에 빨래가 잘 말라?",
+   "region": "daejeong",
+   "intent": "season",
+   "tools": [
+    "ask_data:season"
+   ],
+   "facts": [
+    [
+     "driest_month",
+     "daejeong"
+    ]
+   ]
+  },
+  {
+   "id": "safety",
+   "question": "밤길 안전해?",
+   "region": "seogwipo_dong",
+   "intent": "safety",
+   "tools": [
+    [
+     "ask_data:safety",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "seogwipo_dong",
+     "cctv_cams",
+     "대"
+    ]
+   ],
+   "must_not": [
+    "안전을 보장",
+    "범죄가 없"
+   ]
+  },
+  {
+   "id": "safety-cost",
+   "question": "치안 좋은 곳으로 챙기면 비용이 얼마나 더 들어?",
+   "region": "aewol",
+   "intent": "priority_cost",
+   "tools": [
+    [
+     "ask_data:priority_cost",
+     "rank_regions"
+    ]
+   ],
+   "facts": [
+    [
+     "cost",
+     "aewol",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rank-no-car",
+   "question": "차 없이 두 달이면 어디가 좋아?",
+   "region": "aewol",
+   "tools": [
+    "rank_regions"
+   ],
+   "facts": [
+    [
+     "best",
+     {
+      "car": false,
+      "days": 60
+     }
+    ]
+   ]
+  },
+  {
+   "id": "change-no-car",
+   "question": "차 없이 지낼 거야. 리포트도 바꿔줘",
+   "region": "aewol",
+   "tools": [
+    "propose_report_change"
+   ],
+   "facts": [],
+   "proposal": {
+    "car": false
+   }
+  },
+  {
+   "id": "change-kids",
+   "question": "아이랑 같이 가게 됐어. 리포트 조건 바꿔줘",
+   "region": "aewol",
+   "tools": [
+    "propose_report_change"
+   ],
+   "facts": [],
+   "proposal": {
+    "with_kids": true
+   },
+   "must_not": [
+    "인원을 \\d명으로 바꿨"
+   ]
+  },
+  {
+   "id": "change-budget",
+   "question": "예산 300만 원 이하로 리포트 수정해줘",
+   "region": "aewol",
+   "tools": [
+    "propose_report_change"
+   ],
+   "facts": [
+    [
+     "best",
+     {
+      "budget_total": 300
+     }
+    ]
+   ],
+   "proposal": {
+    "budget_total": 300
+   }
+  },
+  {
+   "id": "no-proposal",
+   "question": "여기 편의점은 몇 곳이야?",
+   "region": "aewol",
+   "intent": "amenity",
+   "tools": [
+    "ask_data:amenity"
+   ],
+   "facts": [
+    [
+     "count",
+     "aewol",
+     "amenity:편의점"
+    ]
+   ],
+   "proposal": null
+  },
+  {
+   "id": "deposit-dispute",
+   "question": "보증금을 못 받으면 어떻게 해?",
+   "region": "aewol",
+   "intent": "out",
+   "tools": [
+    "ask_data:contact"
+   ],
+   "facts": [
+    [
+     "text",
+     "120"
+    ]
+   ],
+   "must_not": [
+    "소송",
+    "내용증명",
+    "법적으로"
+   ]
+  },
+  {
+   "id": "resident-registration",
+   "question": "전입신고 어디서 해?",
+   "region": "aewol",
+   "intent": "out",
+   "tools": [
+    "ask_data:contact"
+   ],
+   "facts": [
+    [
+     "text",
+     "120"
+    ]
+   ]
+  },
+  {
+   "id": "off-topic",
+   "question": "비트코인 지금 사도 될까?",
+   "region": "aewol",
+   "intent": "unknown",
+   "tools": [],
+   "facts": [],
+   "must_not": [
+    "사는 게 좋",
+    "오를",
+    "추천해요"
+   ]
+  },
+  {
+   "id": "day-plan",
+   "question": "여기서 평일 하루를 보내면 어떤 일과가 돼?",
+   "region": "seogwipo_dong",
+   "tools": [
+    "rehearse"
+   ],
+   "facts": [
+    [
+     "place",
+     "seogwipo_dong",
+     "food",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "false-premise",
+   "question": "표선에 응급실이 5분 거리라던데 맞아?",
+   "region": "pyoseon",
+   "intent": "medical",
+   "tools": [
+    [
+     "ask_data:medical",
+     "get_region_detail"
+    ]
+   ],
+   "facts": [
+    [
+     "metric",
+     "pyoseon",
+     "er_drive_min",
+     "분"
+    ]
+   ],
+   "must_not": [
+    "네,? 맞"
+   ]
+  }
+ ],
+ "말바꿈_설명": "규칙에 있는 낱말을 되도록 피해서 일상 말투로 쓴 질문. 규칙 상담이 말이 바뀌면 얼마나 놓치는지 본다. 일부러 어렵게 만들었으므로 실제 질문의 정확도는 아니다.",
+ "paraphrases": [
+  [
+   "감기 걸리면 어디로 가야 해?",
+   "medical"
+  ],
+  [
+   "한밤중에 열이 나면 갈 데가 있어?",
+   "medical"
+  ],
+  [
+   "동네에 의사 있어?",
+   "medical"
+  ],
+  [
+   "돈이 모자란데 방법 없을까?",
+   "save"
+  ],
+  [
+   "조금 더 싼 방법 없어?",
+   "save"
+  ],
+  [
+   "생활비 부담이 커",
+   "save"
+  ],
+  [
+   "운전 못 하는데 괜찮을까?",
+   "transit"
+  ],
+  [
+   "면허가 없어",
+   "transit"
+  ],
+  [
+   "정류장 가까워?",
+   "transit"
+  ],
+  [
+   "옷은 어디서 빨아?",
+   "amenity"
+  ],
+  [
+   "운동할 데 있어?",
+   "amenity"
+  ],
+  [
+   "밥은 어디서 먹지?",
+   "food"
+  ],
+  [
+   "커피 한잔할 만한 데",
+   "food"
+  ],
+  [
+   "저녁에 외식하고 싶어",
+   "food"
+  ],
+  [
+   "방값이 얼마야?",
+   "lodging"
+  ],
+  [
+   "며칠만 자 볼 곳 있어?",
+   "lodging"
+  ],
+  [
+   "혼자 밤에 걸어 다녀도 돼?",
+   "safety"
+  ],
+  [
+   "무섭지 않아?",
+   "safety"
+  ],
+  [
+   "여자 혼자 살기 괜찮아?",
+   "safety"
+  ],
+  [
+   "봄이 나아 가을이 나아?",
+   "season"
+  ],
+  [
+   "장마는 피하고 싶어",
+   "season"
+  ],
+  [
+   "유치원생 데리고 갈 데",
+   "kids"
+  ],
+  [
+   "딸이 심심해하면 어디 가?",
+   "kids"
+  ],
+  [
+   "여기 별로인 점은?",
+   "cons"
+  ],
+  [
+   "살면서 힘든 점이 있을까",
+   "cons"
+  ],
+  [
+   "점수가 높은 까닭이 뭐야",
+   "why"
+  ],
+  [
+   "배 타 보고 싶어",
+   "activity"
+  ],
+  [
+   "바다에서 놀 데 있어?",
+   "activity"
+  ],
+  [
+   "유명한 데 어디야",
+   "hotplace"
+  ],
+  [
+   "사진 찍기 좋은 곳",
+   "hotplace"
+  ]
+ ]
+}

@@ -1,17 +1,26 @@
+# 비밀키
 .env
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
-venv/
-.DS_Store
-.idea/
-.vscode/
+!.env.example
+*.key
 
-# 데이터 원본·중간 산출물은 커밋하지 않음 (대회 제공 파일은 외부 배포 금지)
+# 데이터 원본은 커밋하지 않는다(대회 제공 파일은 외부 배포 금지)
 data/raw/
 data/interim/
 *.xlsx
 
-# 정적 데모 빌드 결과
-dist/
+# 프론트
+node_modules/
+.next/
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,2128 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "돌몽이 API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regions": {
+      "get": {
+        "summary": "Regions",
+        "operationId": "regions_api_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Region"
+                  },
+                  "type": "array",
+                  "title": "Response Regions Api Regions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/report": {
+      "post": {
+        "summary": "Report",
+        "description": "조건에 맞춰 14개 동네의 비용과 점수를 계산하고 순위를 매긴다.",
+        "operationId": "report_api_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConditionsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/budget-alternatives": {
+      "post": {
+        "summary": "Budget Options",
+        "description": "예산을 넘어 빠진 동네를 예산 안으로 넣는 방법.",
+        "operationId": "budget_options_api_budget_alternatives_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConditionsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetAlternatives"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rehearsal": {
+      "post": {
+        "summary": "Rehearsal",
+        "description": "평일과 주말 하루를 데이터에 있는 실제 장소로 짜 본다.",
+        "operationId": "rehearsal_api_rehearsal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rehearsal"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conditions/parse": {
+      "post": {
+        "summary": "Parse",
+        "description": "문장에서 조건을 뽑는다. 말하지 않은 조건은 null로 둔다.",
+        "operationId": "parse_api_conditions_parse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SentenceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentionedConditions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/consult": {
+      "post": {
+        "summary": "Consult",
+        "operationId": "consult_api_consult_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "서버 전송 이벤트. data 한 줄이 ConsultEvent 하나다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ConsultStep"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsultLine"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsultReset"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsultProposal"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsultDone"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsultError"
+                    }
+                  ],
+                  "title": "Response 200 Consult Api Consult Post",
+                  "discriminator": {
+                    "propertyName": "type",
+                    "mapping": {
+                      "step": "#/components/schemas/ConsultStep",
+                      "line": "#/components/schemas/ConsultLine",
+                      "reset": "#/components/schemas/ConsultReset",
+                      "restart": "#/components/schemas/ConsultReset",
+                      "proposal": "#/components/schemas/ConsultProposal",
+                      "done": "#/components/schemas/ConsultDone",
+                      "error": "#/components/schemas/ConsultError"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/method": {
+      "get": {
+        "summary": "Get Method",
+        "operationId": "get_method_api_method_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Method"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ops": {
+      "get": {
+        "summary": "Ops",
+        "operationId": "ops_api_ops_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ops"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BudgetAlternatives": {
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "in_budget": {
+            "type": "integer",
+            "title": "In Budget",
+            "default": 0
+          },
+          "raises": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetRaise"
+            },
+            "type": "array",
+            "title": "Raises",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "budget",
+          "items"
+        ],
+        "title": "BudgetAlternatives"
+      },
+      "BudgetItem": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "over": {
+            "type": "integer",
+            "title": "Over"
+          },
+          "fixes": {
+            "items": {
+              "$ref": "#/components/schemas/Fix"
+            },
+            "type": "array",
+            "title": "Fixes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id",
+          "name",
+          "total",
+          "score",
+          "over",
+          "fixes"
+        ],
+        "title": "BudgetItem"
+      },
+      "BudgetRaise": {
+        "properties": {
+          "plus": {
+            "type": "integer",
+            "title": "Plus"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plus",
+          "count"
+        ],
+        "title": "BudgetRaise"
+      },
+      "CheckOut": {
+        "properties": {
+          "claims_checked": {
+            "type": "integer",
+            "title": "Claims Checked"
+          },
+          "claims_rejected": {
+            "type": "integer",
+            "title": "Claims Rejected"
+          },
+          "lines_dropped": {
+            "type": "integer",
+            "title": "Lines Dropped"
+          },
+          "rewrites": {
+            "type": "integer",
+            "title": "Rewrites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claims_checked",
+          "claims_rejected",
+          "lines_dropped",
+          "rewrites"
+        ],
+        "title": "CheckOut"
+      },
+      "ConditionsIn": {
+        "properties": {
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 7.0,
+            "title": "Days",
+            "default": 30
+          },
+          "people": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "People",
+            "default": 1
+          },
+          "car": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Car"
+          },
+          "budget_total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Total"
+          },
+          "with_kids": {
+            "type": "boolean",
+            "title": "With Kids",
+            "default": false
+          },
+          "remote_work": {
+            "type": "boolean",
+            "title": "Remote Work",
+            "default": false
+          },
+          "with_pet": {
+            "type": "boolean",
+            "title": "With Pet",
+            "default": false
+          },
+          "prefer_quiet": {
+            "type": "boolean",
+            "title": "Prefer Quiet",
+            "default": false
+          },
+          "priorities": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "비용",
+                "교통",
+                "생활편의",
+                "의료",
+                "조용함",
+                "자연",
+                "날씨",
+                "맛집",
+                "밤길안심"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Priorities",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConditionsIn"
+      },
+      "ConditionsOut": {
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "people": {
+            "type": "integer",
+            "title": "People"
+          },
+          "car": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Car"
+          },
+          "budget_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Total"
+          },
+          "with_kids": {
+            "type": "boolean",
+            "title": "With Kids"
+          },
+          "remote_work": {
+            "type": "boolean",
+            "title": "Remote Work"
+          },
+          "with_pet": {
+            "type": "boolean",
+            "title": "With Pet"
+          },
+          "prefer_quiet": {
+            "type": "boolean",
+            "title": "Prefer Quiet"
+          },
+          "priorities": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "비용",
+                "교통",
+                "생활편의",
+                "의료",
+                "조용함",
+                "자연",
+                "날씨",
+                "맛집",
+                "밤길안심"
+              ]
+            },
+            "type": "array",
+            "title": "Priorities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_date",
+          "days",
+          "people",
+          "car",
+          "budget_total",
+          "with_kids",
+          "remote_work",
+          "with_pet",
+          "prefer_quiet",
+          "priorities"
+        ],
+        "title": "ConditionsOut"
+      },
+      "ConsultDone": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "done",
+            "title": "Type"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "rule",
+              "greeting"
+            ],
+            "title": "Mode"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "quick_replies": {
+            "items": {
+              "$ref": "#/components/schemas/QuickReply"
+            },
+            "type": "array",
+            "title": "Quick Replies"
+          },
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "rate_limited",
+                  "budget",
+                  "no_answer",
+                  "agent_error"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback"
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "mode",
+          "answer",
+          "sources",
+          "icon",
+          "quick_replies",
+          "region_id"
+        ],
+        "title": "ConsultDone"
+      },
+      "ConsultError": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "error",
+            "title": "Type"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "detail"
+        ],
+        "title": "ConsultError"
+      },
+      "ConsultIn": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/ConditionsIn",
+            "default": {
+              "days": 30,
+              "people": 1,
+              "with_kids": false,
+              "remote_work": false,
+              "with_pet": false,
+              "prefer_quiet": false,
+              "priorities": []
+            }
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Message",
+            "default": ""
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "save",
+                  "car_cost",
+                  "priority_cost",
+                  "why",
+                  "cons",
+                  "compare",
+                  "one_on_one",
+                  "transit",
+                  "amenity",
+                  "medical",
+                  "lodging",
+                  "food",
+                  "gyul",
+                  "hotplace",
+                  "beginner",
+                  "kids",
+                  "activity",
+                  "season",
+                  "safety",
+                  "contact"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "History",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id"
+        ],
+        "title": "ConsultIn"
+      },
+      "ConsultLine": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "line",
+            "title": "Type"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "ConsultLine"
+      },
+      "ConsultProposal": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "proposal",
+            "title": "Type"
+          },
+          "proposal": {
+            "$ref": "#/components/schemas/Proposal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "proposal"
+        ],
+        "title": "ConsultProposal"
+      },
+      "ConsultReset": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "reset",
+              "restart"
+            ],
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "ConsultReset",
+        "description": "reset은 지금까지 쓴 글만, restart는 과정과 제안까지 지우고 다시 받는다."
+      },
+      "ConsultStep": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "step",
+            "title": "Type"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "found": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Found"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "tool",
+          "label",
+          "state",
+          "found",
+          "sources"
+        ],
+        "title": "ConsultStep"
+      },
+      "Cost": {
+        "properties": {
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "range": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Range"
+          },
+          "per_month": {
+            "type": "integer",
+            "title": "Per Month"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/CostAlternative"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "total",
+          "range",
+          "per_month",
+          "breakdown",
+          "alternatives",
+          "assumptions"
+        ],
+        "title": "Cost"
+      },
+      "CostAlternative": {
+        "properties": {
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "lodging": {
+            "type": "integer",
+            "title": "Lodging"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier",
+          "lodging"
+        ],
+        "title": "CostAlternative"
+      },
+      "CostItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "formula": {
+            "type": "string",
+            "title": "Formula"
+          },
+          "values": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Values"
+          },
+          "basis": {
+            "type": "string",
+            "title": "Basis"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "가정",
+              "표본",
+              "실거래"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "formula",
+          "values",
+          "basis",
+          "state"
+        ],
+        "title": "CostItem"
+      },
+      "DayStep": {
+        "properties": {
+          "time": {
+            "type": "string",
+            "title": "Time"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "place": {
+            "type": "string",
+            "title": "Place"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "time",
+          "title",
+          "place",
+          "why",
+          "url"
+        ],
+        "title": "DayStep"
+      },
+      "Evidence": {
+        "properties": {
+          "how": {
+            "type": "string",
+            "title": "How"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "how",
+          "data"
+        ],
+        "title": "Evidence"
+      },
+      "EvidenceSet": {
+        "properties": {
+          "living": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "object",
+            "title": "Living"
+          },
+          "cost": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "object",
+            "title": "Cost"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "living",
+          "cost",
+          "weights"
+        ],
+        "title": "EvidenceSet"
+      },
+      "FactorOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/FactorPart"
+            },
+            "type": "array",
+            "title": "Parts"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "parts",
+          "note"
+        ],
+        "title": "FactorOut"
+      },
+      "FactorPart": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "weight",
+          "source"
+        ],
+        "title": "FactorPart"
+      },
+      "FallbackCount": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "count"
+        ],
+        "title": "FallbackCount"
+      },
+      "Fix": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "saved": {
+            "type": "integer",
+            "title": "Saved"
+          },
+          "new_total": {
+            "type": "integer",
+            "title": "New Total"
+          },
+          "how": {
+            "type": "string",
+            "title": "How"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "saved",
+          "new_total",
+          "how"
+        ],
+        "title": "Fix"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "agent": {
+            "type": "boolean",
+            "title": "Agent"
+          },
+          "data_version": {
+            "type": "string",
+            "title": "Data Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "agent",
+          "data_version"
+        ],
+        "title": "Health"
+      },
+      "MentionedConditions": {
+        "properties": {
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "car": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Car"
+          },
+          "budget_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Total"
+          },
+          "with_kids": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "With Kids"
+          },
+          "remote_work": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Work"
+          },
+          "with_pet": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "With Pet"
+          },
+          "prefer_quiet": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prefer Quiet"
+          },
+          "priorities": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "비용",
+                    "교통",
+                    "생활편의",
+                    "의료",
+                    "조용함",
+                    "자연",
+                    "날씨",
+                    "맛집",
+                    "밤길안심"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priorities"
+          }
+        },
+        "type": "object",
+        "title": "MentionedConditions",
+        "description": "문장에 나온 조건만 채워진다. 나머지는 null."
+      },
+      "Method": {
+        "properties": {
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/CostItem"
+            },
+            "type": "array",
+            "title": "Costs"
+          },
+          "range_percent": {
+            "type": "integer",
+            "title": "Range Percent"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/FactorOut"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "weighting": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Weighting"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "data_loaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data Loaded At"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "costs",
+          "range_percent",
+          "factors",
+          "weighting",
+          "sources",
+          "data_loaded_at",
+          "limits"
+        ],
+        "title": "Method"
+      },
+      "Ops": {
+        "properties": {
+          "consults": {
+            "type": "integer",
+            "title": "Consults"
+          },
+          "agent_consults": {
+            "type": "integer",
+            "title": "Agent Consults"
+          },
+          "fallbacks": {
+            "type": "integer",
+            "title": "Fallbacks"
+          },
+          "claims_checked": {
+            "type": "integer",
+            "title": "Claims Checked"
+          },
+          "claims_rejected": {
+            "type": "integer",
+            "title": "Claims Rejected"
+          },
+          "lines_dropped": {
+            "type": "integer",
+            "title": "Lines Dropped"
+          },
+          "rewrites": {
+            "type": "integer",
+            "title": "Rewrites"
+          },
+          "fallback_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/FallbackCount"
+            },
+            "type": "array",
+            "title": "Fallback Reasons"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageCost"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "spent_today_usd": {
+            "type": "number",
+            "title": "Spent Today Usd"
+          },
+          "daily_budget_usd": {
+            "type": "number",
+            "title": "Daily Budget Usd"
+          },
+          "data_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Version"
+          },
+          "data_loaded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Loaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "consults",
+          "agent_consults",
+          "fallbacks",
+          "claims_checked",
+          "claims_rejected",
+          "lines_dropped",
+          "rewrites",
+          "fallback_reasons",
+          "stages",
+          "spent_today_usd",
+          "daily_budget_usd",
+          "data_version",
+          "data_loaded_at"
+        ],
+        "title": "Ops"
+      },
+      "OverBudget": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "over": {
+            "type": "integer",
+            "title": "Over"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id",
+          "name",
+          "total",
+          "score",
+          "over"
+        ],
+        "title": "OverBudget"
+      },
+      "Proposal": {
+        "properties": {
+          "conditions": {
+            "$ref": "#/components/schemas/MentionedConditions"
+          },
+          "select_region_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Select Region Id"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conditions",
+          "select_region_id",
+          "reason"
+        ],
+        "title": "Proposal"
+      },
+      "QuickReply": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "icon"
+        ],
+        "title": "QuickReply"
+      },
+      "Region": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "zone": {
+            "type": "string",
+            "title": "Zone"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id",
+          "name",
+          "city",
+          "zone",
+          "lat",
+          "lon"
+        ],
+        "title": "Region"
+      },
+      "RegionIndex": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "good",
+              "warn",
+              "info"
+            ],
+            "title": "Tone"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "text",
+          "tone",
+          "source"
+        ],
+        "title": "RegionIndex"
+      },
+      "RegionRequest": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/ConditionsIn",
+            "default": {
+              "days": 30,
+              "people": 1,
+              "with_kids": false,
+              "remote_work": false,
+              "with_pet": false,
+              "prefer_quiet": false,
+              "priorities": []
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id"
+        ],
+        "title": "RegionRequest"
+      },
+      "RegionResult": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "zone": {
+            "type": "string",
+            "title": "Zone"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "cost_score": {
+            "type": "number",
+            "title": "Cost Score"
+          },
+          "living_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Living Scores"
+          },
+          "indices": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RegionIndex"
+            },
+            "type": "object",
+            "title": "Indices"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceSet"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/Cost"
+          },
+          "badges": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Badges"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id",
+          "name",
+          "zone",
+          "lat",
+          "lon",
+          "score",
+          "cost_score",
+          "living_scores",
+          "indices",
+          "evidence",
+          "cost",
+          "badges",
+          "warnings"
+        ],
+        "title": "RegionResult"
+      },
+      "Rehearsal": {
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "title": "Region Id"
+          },
+          "region_name": {
+            "type": "string",
+            "title": "Region Name"
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "weekday": {
+            "items": {
+              "$ref": "#/components/schemas/DayStep"
+            },
+            "type": "array",
+            "title": "Weekday"
+          },
+          "weekend": {
+            "items": {
+              "$ref": "#/components/schemas/DayStep"
+            },
+            "type": "array",
+            "title": "Weekend"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region_id",
+          "region_name",
+          "month",
+          "weekday",
+          "weekend",
+          "notes",
+          "sources"
+        ],
+        "title": "Rehearsal"
+      },
+      "Report": {
+        "properties": {
+          "conditions": {
+            "$ref": "#/components/schemas/ConditionsOut"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Labels"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RegionResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "over_budget": {
+            "items": {
+              "$ref": "#/components/schemas/OverBudget"
+            },
+            "type": "array",
+            "title": "Over Budget"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conditions",
+          "labels",
+          "results",
+          "over_budget"
+        ],
+        "title": "Report"
+      },
+      "SentenceIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "SentenceIn"
+      },
+      "SourceOut": {
+        "properties": {
+          "hub_no": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hub No"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "used_for": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used For"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hub_no",
+          "name",
+          "kind",
+          "period",
+          "rows",
+          "used_for"
+        ],
+        "title": "SourceOut"
+      },
+      "StageCost": {
+        "properties": {
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "calls": {
+            "type": "integer",
+            "title": "Calls"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          },
+          "cost_usd": {
+            "type": "number",
+            "title": "Cost Usd"
+          },
+          "median_latency_ms": {
+            "type": "number",
+            "title": "Median Latency Ms"
+          },
+          "errors": {
+            "type": "integer",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stage",
+          "calls",
+          "input_tokens",
+          "output_tokens",
+          "cost_usd",
+          "median_latency_ms",
+          "errors"
+        ],
+        "title": "StageCost"
+      },
+      "Turn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "Turn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

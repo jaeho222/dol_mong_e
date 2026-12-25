@@ -1,0 +1,48 @@
+x-backend: &backend
+  build: ./backend
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://dolmong:dolmong@db:5432/dolmong
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dolmong
+      POSTGRES_PASSWORD: dolmong
+      POSTGRES_DB: dolmong
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dolmong"]
+      interval: 2s
+      retries: 30
+
+  migrate:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m app.seed"
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *backend
+    environment:
+      <<: *env
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-5-5}
+      DAILY_BUDGET_USD: ${DAILY_BUDGET_USD:-1.0}
+      QUESTIONS_PER_MINUTE: ${QUESTIONS_PER_MINUTE:-8}
+      CLIENT_HASH_SALT: ${CLIENT_HASH_SALT:-local-only}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      retries: 20
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+    ports: ["127.0.0.1:${PORT:-3000}:3000"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  db:

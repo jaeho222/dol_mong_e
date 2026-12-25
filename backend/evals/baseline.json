@@ -1,0 +1,23 @@
+{
+  "agent": {
+    "cases": 40,
+    "rule_routing": 1.0,
+    "rule_routing_reworded": 0.1667,
+    "rule_fact_recall": 0.9744,
+    "tool_fact_recall": 1.0,
+    "rule_forbidden": 0,
+    "false_alarm": 0.0,
+    "caught_wrong_value": 0.8889,
+    "caught_wrong_unit": 0.9712,
+    "caught_wrong_region": 1.0,
+    "checker_samples": 992
+  },
+  "ranking": {
+    "scenarios": 64,
+    "priority_lift": 0.263,
+    "condition_spread": 5,
+    "top1_stable": 0.5067,
+    "top3_stable": 0.7906,
+    "top1_stable_worst": 0.3119
+  }
+}

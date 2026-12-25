@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* 색의 역할: 현무암(cta) = 주요 버튼, 이끼(moss) = 선택·진행·좋은 점, 귤(gyul) = 1위와 돌몽이가 건네는 것.
+   화면에 색 값을 직접 적지 않는다. 글꼴은 돌몽이의 말(voice)만 제주한라산체, 나머지는 Pretendard. */
+@font-face {
+  font-family: "Dolmong Hallasan";
+  src: url("/fonts/dolmong-hallasan.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #1a1c1e);
+  --panel: light-dark(#f3f5f0, #212524);
+  --raised: light-dark(#ffffff, #282c2c);
+  --ink: light-dark(#1f2124, #eef0ea);
+  --soft: light-dark(#4f545a, #c3c8c1);
+  --mute: light-dark(#666b71, #9fa69f);
+  --line: light-dark(#e2e5e0, #3a403e);
+  --rule: light-dark(#1f2124, #8b928b);
+  --cta: light-dark(#2f3236, #dfe6d3);
+  --cta-hover: light-dark(#1b1d1f, #f2f6ea);
+  --on-cta: light-dark(#ffffff, #1b1d1f);
+  --moss: light-dark(#4f6b3a, #a9c98a);
+  --moss-fill: light-dark(#4e7a33, #7fa35c);
+  --moss-tint: light-dark(#eaf1e2, #2c3728);
+  --on-moss: light-dark(#ffffff, #161a13);
+  --gyul: light-dark(#9c4a03, #ffb066);
+  --gyul-fill: light-dark(#e8822a, #f0913b);
+  --gyul-tint: light-dark(#fff0d7, #3b2c1c);
+  --gyul-line: light-dark(#e6b56d, #7c5a30);
+  --on-gyul: #23160a;
+  --warn: light-dark(#b8321f, #ff9d8c);
+  --warn-tint: light-dark(#fdf0ee, #3c2623);
+  --track: light-dark(#dfe2dc, #3f4644);
+  --rest: light-dark(#a9afa6, #69716c);
+  --sea: light-dark(#e8f0f3, #1b2a30);
+  --land: light-dark(#dde7d2, #34422f);
+  --shore: light-dark(#b9c9a8, #536549);
+  --hill: light-dark(#c8d7b5, #43543b);
+  --pin: light-dark(#666b71, #59615d);
+  --dusk: #3e5560; /* 사진을 못 불러왔을 때의 첫 화면 바탕 */
+}
+
+@theme inline {
+  --breakpoint-dock: 75rem;
+  --font-sans: "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-voice: "Dolmong Hallasan", "Pretendard Variable", sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-on-cta: var(--on-cta);
+  --color-moss: var(--moss);
+  --color-moss-fill: var(--moss-fill);
+  --color-moss-tint: var(--moss-tint);
+  --color-on-moss: var(--on-moss);
+  --color-gyul: var(--gyul);
+  --color-gyul-fill: var(--gyul-fill);
+  --color-gyul-tint: var(--gyul-tint);
+  --color-gyul-line: var(--gyul-line);
+  --color-on-gyul: var(--on-gyul);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-track: var(--track);
+  --color-rest: var(--rest);
+  --color-sea: var(--sea);
+  --color-land: var(--land);
+  --color-shore: var(--shore);
+  --color-hill: var(--hill);
+  --color-pin: var(--pin);
+  --color-dusk: var(--dusk);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 76px;
+  }
+  body {
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  select option {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--moss);
+    outline-offset: 2px;
+  }
+}
+
+/* 돌몽이는 검은 돌이라 어두운 화면에서는 가장자리에 밝은 테를 둘러 준다 */
+.dolmong {
+  object-fit: contain;
+}
+@media (prefers-color-scheme: dark) {
+  .dolmong {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)) drop-shadow(0 0 6px rgb(255 255 255 / 0.12));
+  }
+}
+
+/* 밭담: 첫 화면 아래와 문답 화면에서 돌몽이가 서는 자리 */
+.batdam {
+  background: url("/batdam.svg") repeat-x center bottom / auto 100%;
+}
+
+/* 사진을 못 불러온 자리에는 밭담을 깔아 둔다 */
+.no-photo:not(.bg-transparent) {
+  background-image: url("/batdam.svg");
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: auto 26%;
+}
+
+/* 사진 위의 흰 글씨를 읽을 수 있게 어둡게 누른다 */
+.hero-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.22) 55%, rgb(0 0 0 / 0.35));
+}
+
+@keyframes settle {
+  from {
+    box-shadow: 0 0 0 4px var(--moss);
+  }
+}
+.settle {
+  animation: settle 1.4s ease-out;
+}
+@keyframes nod {
+  40% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+.nod {
+  animation: nod 0.35s ease;
+}
+@keyframes wait {
+  50% {
+    opacity: 0.35;
+  }
+}
+.waiting {
+  animation: wait 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
