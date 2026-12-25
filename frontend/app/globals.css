@@ -820,6 +820,9 @@ html { scroll-padding-top: 80px; }
 .pchip.on { background: var(--brand-tint); border-color: var(--brand); }
 .redo, .redo:hover { min-height: 44px; padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--ink-2); font-weight: 600; }
 .redo span { text-decoration: underline; text-underline-offset: 4px; }
+/* 오른쪽 아래에 떠 있는 "돌몽이에게 물어보기"에 가리지 않게 제목 옆에 붙인다 */
+.sec-head .redo { margin-left: 12px; }
+@media (max-width: 600px) { .sec-head .redo { margin-left: 0; } }
 .redo:hover { color: var(--brand); }
 .cs-fab, .cs-fab:hover { padding: 4px 16px 4px 6px; border: 1px solid var(--field); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / .14); transform: none; }
 .cs-fab img { width: 46px; height: 46px; border-radius: 0; }
