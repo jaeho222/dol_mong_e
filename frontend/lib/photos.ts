@@ -8,15 +8,18 @@ const photo = (path: string, place: string, artist: string, license: string, wid
 };
 export const page = (p: Photo) => `https://commons.wikimedia.org/wiki/File:${p.file}`;
 
-export const HERO: Photo[] = [
+const HERO: Photo[] = [
   photo("f/f8/Seongsan,_Jeju_Island.jpg", "성산 마을", "Bernard Gagnon", "CC0", 1920),
   photo("0/0e/Hamdeok_Beach.jpg", "함덕 해변", "Hong Da Hyeon", "CC0", 1920),
   photo("c/ca/Sanbangsan_Mountain_01.jpg", "산방산과 마을", "Bernard Gagnon", "CC0", 1920),
 ];
 
+/** 첫 화면 사진은 접속할 때마다 하나를 고른다. 서버에서 골라 넘기므로 브라우저와 어긋나지 않는다. */
+export const heroPhoto = () => HERO[Math.floor(Math.random() * HERO.length)];
+
 export const REGION_PHOTO: Record<string, Photo> = {
   jeju_new: photo("9/94/Yeon-dong_Jeju_City_Korea.jpg", "연동 일대", "제주특별자치도청", "공공누리 1유형"),
-  jeju_old: photo("3/31/Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG", "관덕정과 제주목 관아", "Thddbwnd", "CC BY-SA 3.0"),
+  jeju_old: photo("3/31/Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG", "관덕정·제주목 관아", "Thddbwnd", "CC BY-SA 3.0"),
   aewol: photo("d/d4/Gwakji_Beach_in_Jeju_Island%2C_2022.jpg", "곽지해수욕장", "Jeong seolah", "CC0"),
   hallim: photo("2/2e/Hyeopjae_Beach_Scenery.jpg", "협재해수욕장과 비양도", "Lcarrion88", "CC BY-SA 4.0"),
   hangyeong: photo("d/d3/View_from_Suwolbong.jpg", "수월봉에서 본 차귀도", "Sohyeon Bak", "CC BY-SA 3.0"),

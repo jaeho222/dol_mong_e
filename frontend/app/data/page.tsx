@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "비용과 점수를 어떤 데이터로 어떻게 계산했는지, 어디까지가 가정인지 적어 두었어요.",
 };
 
-const head = "border-b-2 border-rule pb-2 font-voice text-2xl";
+const head = "border-b-2 border-rule pb-2 text-2xl";
 const STATE_NOTE = { 가정: "가이드와 기사를 보고 정한 값", 표본: "한 시점의 평균", 실거래: "신고된 거래로 계산" };
 
 export default async function DataPage() {
@@ -17,18 +17,18 @@ export default async function DataPage() {
   const used = m.sources.filter((s) => s.used_for);
   const rest = m.sources.filter((s) => !s.used_for);
   return (
-    <main className="mx-auto max-w-[1220px] px-5 py-10">
+    <main className="wrap page">
       <div className="flex items-end gap-4">
-        <img src={POSE.calc} alt="" className="dolmong h-24" />
+        <img src={POSE.calc} alt="" className="h-24" />
         <div>
-          <h1 className="font-voice text-[32px]">데이터와 계산식</h1>
+          <h1 className="text-[32px]">데이터와 계산식</h1>
           <p className="text-soft">
             아래 숫자는 지금 계산에 쓰는 값을 그대로 불러온 거예요. 합계는 앞뒤로 {m.range_percent}%의 범위를 함께 보여 줘요.
           </p>
         </div>
       </div>
 
-      <section className="mt-8 rounded-xl border border-gyul-line bg-gyul-tint px-5 py-4">
+      <section className="mt-8 rounded-xl border border-line bg-panel px-5 py-4">
         <h2 className="font-bold">먼저 알아 두세요</h2>
         <ul className="mt-1.5 grid list-disc gap-1 pl-5">
           {m.limits.map((l) => (
@@ -43,7 +43,7 @@ export default async function DataPage() {
           <div key={c.name} className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-[13rem_1fr]">
             <div>
               <h3 className="text-[17px] font-bold">{c.name}</h3>
-              <p className={`text-[13px] ${c.state === "가정" ? "text-gyul" : "text-moss"}`}>
+              <p className={`text-[13px] ${c.state === "가정" ? "text-soft" : "text-moss"}`}>
                 {c.state}, {STATE_NOTE[c.state]}
               </p>
             </div>

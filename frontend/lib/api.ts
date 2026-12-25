@@ -11,6 +11,7 @@ export type BudgetAlternatives = S["BudgetAlternatives"];
 export type Rehearsal = S["Rehearsal"];
 export type Method = S["Method"];
 export type Ops = S["Ops"];
+export type Health = S["Health"];
 export type Proposal = S["Proposal"];
 export type QuickReply = S["QuickReply"];
 export type ConsultStep = S["ConsultStep"];

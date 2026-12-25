@@ -4,7 +4,6 @@ import { DAYS, FACTOR_LABEL, OPTIONS, SEASONS, TRAITS } from "./config.ts";
 import { jeju } from "./jeju.ts";
 
 export const won = (v: number) => `${v.toLocaleString("ko-KR")}만 원`;
-export const signed = (v: number) => `${v > 0 ? "+" : "-"}${Math.abs(v).toLocaleString("ko-KR")}만`;
 export const period = (days: number) => DAYS.find(([d]) => d === days)?.[1] ?? `${days}일`;
 export const monthOf = (date: string) => Number(date.slice(5, 7));
 export const five = (v: number) => Math.max(1, Math.round(v * 5));
@@ -17,7 +16,7 @@ const jong = (word: string) => {
 export const josa = (word: string, withJong: string, without: string) => word + (jong(word) ? withJong : without);
 
 export function summary(c: Conditions): string {
-  const parts = [`${monthOf(c.start_date)}월 출발`, period(c.days), `${c.people}명`, c.car ? "렌터카" : "버스와 도보"];
+  const parts = [`${monthOf(c.start_date)}월 출발`, period(c.days), `${c.people}명`, c.car ? "렌터카" : "버스·도보"];
   if (c.budget_total) parts.push(`예산 ${won(c.budget_total)}`);
   return [...parts, ...OPTIONS.filter((o) => c[o.key]).map((o) => o.label)].join(", ");
 }

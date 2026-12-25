@@ -12,15 +12,14 @@ export default function Loader({ name = "", small = false }: { name?: string; sm
     return () => clearInterval(timer);
   }, []);
   const frame = LOADER.frames[k];
-  const text = name && frame.named ? frame.named.replace("{name}", name) : frame.text;
   return (
-    <div role="status" className="grid justify-items-center gap-2 text-center">
-      <span className={`relative block aspect-[640/530] ${small ? "w-24" : "w-52"}`}>
+    <div className={`loader ${small ? "small" : ""}`} role="status">
+      <div className="loader-stage">
         {LOADER.frames.map((f, i) => (
-          <img key={f.img} src={f.img} alt="" className={`dolmong absolute inset-0 size-full ${i === k ? "" : "opacity-0"}`} />
+          <img key={f.img} src={f.img} alt="" className={i === k ? "on" : ""} />
         ))}
-      </span>
-      <span className={`font-voice ${small ? "text-[15px]" : "text-lg"}`}>{jeju(text)}</span>
+      </div>
+      <p>{jeju(name && frame.named ? frame.named.replace("{name}", name) : frame.text)}</p>
     </div>
   );
 }

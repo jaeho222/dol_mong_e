@@ -9,7 +9,6 @@ from sqlalchemy.orm import Session
 from app import method, repository
 from app.agent import service
 from app.config import Settings, get_settings
-from app.consult.parser import mentioned_conditions
 from app.db import SessionLocal, get_session
 from app.engine import region
 from app.engine.data import load_regions
@@ -21,14 +20,12 @@ from app.schemas import (
     ConsultEvent,
     ConsultIn,
     Health,
-    MentionedConditions,
     Method,
     Ops,
     Region,
     RegionRequest,
     Rehearsal,
     Report,
-    SentenceIn,
 )
 
 app = FastAPI(title="돌몽이 API", version="2.0.0")
@@ -81,17 +78,6 @@ def budget_options(conditions: ConditionsIn) -> BudgetAlternatives:
 def rehearsal(body: RegionRequest) -> Rehearsal:
     """평일과 주말 하루를 데이터에 있는 실제 장소로 짜 본다."""
     return Rehearsal.model_validate(rehearse(known_region(body.region_id), body.conditions.to_engine()))
-
-
-@app.post("/api/conditions/parse", dependencies=[Depends(dataset)])
-def parse(body: SentenceIn) -> MentionedConditions:
-    """문장에서 조건을 뽑는다. 말하지 않은 조건은 null로 둔다."""
-    found = mentioned_conditions(body.text)
-    if not 7 <= found.get("days", 30) <= 365:
-        raise HTTPException(422, "7일부터 1년까지만 계산할 수 있어요.")
-    if not 1 <= found.get("people", 1) <= 6:
-        raise HTTPException(422, "여섯 명까지만 계산할 수 있어요.")
-    return MentionedConditions(**found)
 
 
 @app.post(

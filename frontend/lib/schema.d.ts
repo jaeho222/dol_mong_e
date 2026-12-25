@@ -98,26 +98,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/conditions/parse": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Parse
-         * @description 문장에서 조건을 뽑는다. 말하지 않은 조건은 null로 둔다.
-         */
-        post: operations["parse_api_conditions_parse_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/consult": {
         parameters: {
             query?: never;
@@ -553,7 +533,7 @@ export interface components {
         };
         /**
          * MentionedConditions
-         * @description 문장에 나온 조건만 채워진다. 나머지는 null.
+         * @description 바꾸자고 제안하는 조건만 채워진다. 나머지는 null.
          */
         MentionedConditions: {
             /** Start Date */
@@ -762,11 +742,6 @@ export interface components {
             /** Over Budget */
             over_budget: components["schemas"]["OverBudget"][];
         };
-        /** SentenceIn */
-        SentenceIn: {
-            /** Text */
-            text: string;
-        };
         /** SourceOut */
         SourceOut: {
             /** Hub No */
@@ -957,39 +932,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Rehearsal"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    parse_api_conditions_parse_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SentenceIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MentionedConditions"];
                 };
             };
             /** @description Validation Error */

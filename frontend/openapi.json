@@ -162,45 +162,6 @@
         }
       }
     },
-    "/api/conditions/parse": {
-      "post": {
-        "summary": "Parse",
-        "description": "문장에서 조건을 뽑는다. 말하지 않은 조건은 null로 둔다.",
-        "operationId": "parse_api_conditions_parse_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SentenceIn"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MentionedConditions"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/consult": {
       "post": {
         "summary": "Consult",
@@ -1419,7 +1380,7 @@
         },
         "type": "object",
         "title": "MentionedConditions",
-        "description": "문장에 나온 조건만 채워진다. 나머지는 null."
+        "description": "바꾸자고 제안하는 조건만 채워진다. 나머지는 null."
       },
       "Method": {
         "properties": {
@@ -1935,21 +1896,6 @@
           "over_budget"
         ],
         "title": "Report"
-      },
-      "SentenceIn": {
-        "properties": {
-          "text": {
-            "type": "string",
-            "maxLength": 300,
-            "minLength": 1,
-            "title": "Text"
-          }
-        },
-        "type": "object",
-        "required": [
-          "text"
-        ],
-        "title": "SentenceIn"
       },
       "SourceOut": {
         "properties": {

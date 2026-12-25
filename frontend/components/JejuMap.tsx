@@ -2,58 +2,66 @@ import type { RegionResult } from "@/lib/api";
 import { POSE } from "@/lib/config";
 import { HALLASAN, HEIGHT, ISLANDS, project, WIDTH } from "@/lib/map";
 
-type Props = { results: RegionResult[]; selected: string; onSelect: (id: string) => void };
+type Props = { results: RegionResult[]; selected?: string; onSelect: (id: string) => void };
 
-/** 번호는 순위. 이름표는 고른 동네에만 붙인다. 목록과 같은 일을 하므로 키보드는 목록과 아래 표로도 된다. */
+/** 이름표 폭. 서버에서도 그려야 하므로 글자 폭을 재지 않고 어림한다(14px 굵은 글씨). */
+const labelWidth = (name: string) => [...name].reduce((w, ch) => w + (/[가-힣]/.test(ch) ? 12.6 : 4), 24);
+
 export default function JejuMap({ results, selected, onSelect }: Props) {
+  const [hx, hy] = HALLASAN;
   const pins = results
-    .map((r, i) => ({ ...r, rank: i + 1, at: project(r.lon, r.lat) }))
-    .sort((a, b) => Number(a.region_id === selected) - Number(b.region_id === selected) || b.rank - a.rank);
-  const on = pins.at(-1)!;
+    .map((r, i) => ({ id: r.region_id, name: r.name, n: i + 1, at: project(r.lon, r.lat) }))
+    .sort((a, b) => Number(a.id === selected) - Number(b.id === selected) || b.n - a.n);
   return (
-    <figure className="relative min-w-0 self-start">
-      <div className="relative overflow-hidden rounded-xl bg-sea">
-        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="block w-full" aria-hidden>
-          {ISLANDS.map((d) => (
-            <path key={d.slice(0, 20)} d={d} className="fill-land stroke-shore" strokeWidth={1.5} />
-          ))}
-          <ellipse cx={HALLASAN[0]} cy={HALLASAN[1]} rx={118} ry={60} className="fill-none stroke-shore" />
-          <ellipse cx={HALLASAN[0]} cy={HALLASAN[1]} rx={70} ry={36} className="fill-none stroke-shore" />
-          <ellipse cx={HALLASAN[0]} cy={HALLASAN[1]} rx={28} ry={15} className="fill-hill" />
-          <text x={HALLASAN[0]} y={HALLASAN[1] - 22} textAnchor="middle" className="fill-mute text-[13px] font-semibold">
-            한라산
-          </text>
-        </svg>
-        {pins.map((p) => {
-          const active = p === on;
+    <div className="map-wrap">
+      <img className="map-pose" src={POSE.main} alt="" width={84} height={84} />
+      <svg className="map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="제주 지도 위 추천 동네 위치">
+        {ISLANDS.map((d) => (
+          <path key={d.slice(0, 20)} className="island" d={d} />
+        ))}
+        <ellipse className="contour" cx={hx} cy={hy} rx={118} ry={60} />
+        <ellipse className="contour" cx={hx} cy={hy} rx={70} ry={36} />
+        <ellipse className="peak" cx={hx} cy={hy} rx={28} ry={15} />
+        <text className="map-lbl" x={hx} y={hy - 22} textAnchor="middle">
+          한라산
+        </text>
+        {pins.map(({ id, name, n, at: [x, y] }) => {
+          const on = id === selected;
+          const w = labelWidth(name);
+          const lx = Math.min(Math.max(x - w / 2, 4), WIDTH - w - 4);
           return (
-            <button
-              key={p.region_id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onSelect(p.region_id)}
-              style={{ left: `${(p.at[0] / WIDTH) * 100}%`, top: `${(p.at[1] / HEIGHT) * 100}%`, zIndex: active ? 20 : 15 - p.rank }}
-              className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-paper font-bold leading-none hover:scale-110 ${
-                active
-                  ? "size-8 bg-cta text-[13px] text-on-cta"
-                  : `size-6 text-xs ${p.rank === 1 ? "bg-gyul-fill text-on-gyul" : p.rank <= 3 ? "bg-moss-fill text-on-moss" : "bg-pin text-white"}`
-              }`}
+            <g
+              key={id}
+              className="pin"
+              tabIndex={0}
+              role="button"
+              aria-label={`${n}위 ${name}`}
+              aria-pressed={on}
+              onClick={() => onSelect(id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelect(id);
+                }
+              }}
             >
-              {p.rank}
-              <span className="sr-only">위 {p.name}</span>
-            </button>
+              {on && (
+                <g className="label" aria-hidden>
+                  <rect x={lx} y={y - 58} width={w} height={30} rx={6} />
+                  <text x={lx + w / 2} y={y - 38} textAnchor="middle">
+                    {name}
+                  </text>
+                </g>
+              )}
+              <circle cx={x} cy={y} r={on ? 16 : 12} fill={on ? "var(--cta)" : n === 1 ? "var(--gyul)" : n <= 3 ? "var(--brand)" : "var(--ink-3)"} />
+              <text className="n" x={x} y={y} aria-hidden>
+                {n}
+              </text>
+            </g>
           );
         })}
-        <span
-          aria-hidden
-          style={{ left: `clamp(4rem, ${(on.at[0] / WIDTH) * 100}%, calc(100% - 4rem))`, top: `${(on.at[1] / HEIGHT) * 100}%` }}
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[calc(100%+20px)] whitespace-nowrap rounded-md bg-cta px-2.5 py-1 text-sm font-bold text-on-cta"
-        >
-          {on.name}
-        </span>
-      </div>
-      <img src={POSE.main} alt="" className="dolmong pointer-events-none absolute -bottom-1 right-1 h-16 @3xl:h-[84px]" />
-      <figcaption className="mt-2 pr-24 text-[13px] text-mute">번호는 추천 순위예요. 누르면 그 동네가 아래에 열려요.</figcaption>
-    </figure>
+      </svg>
+      <p className="map-cap">번호는 추천 순위예요. 핀을 누르면 그 동네를 자세히 볼 수 있어요.</p>
+    </div>
   );
 }

@@ -4,8 +4,8 @@ import { pieces } from "@/lib/consult";
 export default function Rich({ text }: { text: string }) {
   return pieces(text).map((p, i) =>
     p.href ? (
-      <a key={i} href={p.href} target="_blank" rel="noopener" className="font-semibold text-moss underline underline-offset-3">
-        {p.text}
+      <a key={i} href={p.href} target="_blank" rel="noopener">
+        {p.text} ↗
       </a>
     ) : p.bold ? (
       <b key={i}>{p.text}</b>

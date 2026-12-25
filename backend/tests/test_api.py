@@ -38,12 +38,6 @@ def test_rehearsal(client):
     assert client.post("/api/rehearsal", json={"region_id": "seoul"}).status_code == 404
 
 
-def test_parse_fills_only_what_was_said(client):
-    body = client.post("/api/conditions/parse", json={"text": "차 없이 두 달, 강아지랑"}).json()
-    assert body["car"] is False and body["days"] == 60 and body["with_pet"] is True and body["people"] is None
-    assert client.post("/api/conditions/parse", json={"text": "3일만"}).status_code == 422
-
-
 def test_greeting_then_quick_button(client):
     hello = consult(client)[-1]
     assert hello["mode"] == "greeting" and hello["quick_replies"]

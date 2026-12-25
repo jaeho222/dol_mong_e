@@ -65,12 +65,12 @@ export const SEASONS: { months: number[]; text: string; warn?: boolean }[] = [
   { months: [12, 1, 2, 3], text: "동백꽃 피는 철" },
   { months: [12, 1, 2], text: "한라산에 눈, 산간 도로가 자주 통제돼요", warn: true },
   { months: [3, 4], text: "유채꽃과 벚꽃 피는 철" },
-  { months: [3, 4, 5], text: "황사와 미세먼지가 잦은 철", warn: true },
+  { months: [3, 4, 5], text: "황사·미세먼지가 잦은 철", warn: true },
   { months: [4, 5], text: "고사리 꺾는 철" },
   { months: [6, 7], text: "수국 피는 철" },
   { months: [6, 7], text: "장마철, 빨래가 잘 안 말라요", warn: true },
   { months: [7, 8], text: "해수욕장 여는 철" },
-  { months: [9], text: "선선한 바람이 불기 시작하는 철" },
+  { months: [9], text: "선선한 바람과 함께 가을 제주가 시작되는 철" },
   { months: [8, 9], text: "태풍이 올 수 있어요", warn: true },
   { months: [10, 11], text: "오름에 억새 피는 철" },
 ];
@@ -97,7 +97,8 @@ export const SUPPORT_URL = "https://www.jeju.go.kr/move/index.htm";
 
 /** 돌몽이가 귤을 들고 뛰다 넘어지고 줍는 세 장면. */
 export const LOADER = {
-  frameMs: 1100,
+  frameMs: 2500,
+  minMs: 1200, // 결과가 바로 와도 이만큼은 보여 준다
   frames: [
     { img: "/dolmong/sd-run.webp", text: "돌몽이가 귤을 갖고 오고 있어요.", named: "돌몽이가 {name}님에게 줄 귤을 갖고 오고 있어요." },
     { img: "/dolmong/sd-trip.webp", text: "돌몽이가 넘어졌어요. 잠시만 기다려주세요." },
@@ -131,8 +132,8 @@ export const ONBOARDING: OnboardingStep[] = [
     type: "choice", pose: "hello", say: "누구랑 같이 올 거우꽈?",
     options: [
       { label: "혼자", set: { people: 1, with_kids: false }, react: "혼자 와도 걱정 마십서! 돌몽이가 있수다!" },
-      { label: "둘이서", sub: "친구, 연인, 부부", set: { people: 2, with_kids: false }, react: "둘이면 숙소비도 나눌 수 있수다!" },
-      { label: "아이와 가족", sub: "세 명으로 계산해요", set: { people: 3, with_kids: true }, react: "아이랑 지내기 좋은 동네도 살펴보쿠다!" },
+      { label: "둘이서", sub: "친구·연인·부부", set: { people: 2, with_kids: false }, react: "둘이면 숙소비도 나눌 수 있수다!" },
+      { label: "아이와 가족", set: { people: 3, with_kids: true }, react: "아이랑 지내기 좋은 동네도 살펴보쿠다!" },
     ],
   },
   {

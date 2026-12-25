@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field
 
 Factor = Literal["비용", "교통", "생활편의", "의료", "조용함", "자연", "날씨", "맛집", "밤길안심"]
 
@@ -149,12 +149,8 @@ class Rehearsal(BaseModel):
     sources: list[str]
 
 
-class SentenceIn(BaseModel):
-    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
-
-
 class MentionedConditions(BaseModel):
-    """문장에 나온 조건만 채워진다. 나머지는 null."""
+    """바꾸자고 제안하는 조건만 채워진다. 나머지는 null."""
 
     start_date: date | None = None
     days: int | None = None

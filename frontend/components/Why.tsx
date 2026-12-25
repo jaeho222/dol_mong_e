@@ -7,24 +7,15 @@ export function useWhy(what: string, how?: string, data?: string) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const button = (
-    <button
-      type="button"
-      aria-expanded={open}
-      aria-controls={id}
-      aria-label={`${what} 근거 보기`}
-      onClick={() => setOpen(!open)}
-      className={`relative ml-1 inline-grid size-[18px] place-items-center rounded-full border align-[1px] text-[11px] font-bold leading-none after:absolute after:-inset-1.5 ${
-        open ? "border-moss-fill bg-moss-fill text-on-moss" : "border-mute text-soft hover:border-moss hover:text-moss"
-      }`}
-    >
-      ?
+    <button type="button" className="evq" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+      ?<span className="sr-only">{what} 산정 근거 보기</span>
     </button>
   );
   const box = (
-    <div id={id} hidden={!open} className="rounded-md bg-moss-tint px-3 py-2 text-[13px] leading-normal text-soft">
+    <div className="ev-box" id={id} hidden={!open}>
       {how && <p>{how}</p>}
-      {data && <p className="mt-1">데이터: {data}</p>}
+      {data && <p className="src">데이터: {data}</p>}
     </div>
   );
-  return { button, box };
+  return { button, box, open };
 }

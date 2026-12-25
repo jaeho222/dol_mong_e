@@ -27,12 +27,14 @@ WANTS_CHANGE = re.compile(r"(리포트|조건).{0,12}(바꿔|바꾸|고쳐|수�
 
 def greeting(region_id: str, conditions: dict, agent: bool) -> dict:
     hello = rules.greeting(region_id, conditions)
-    answer = hello["answer"].split("\n")[0]
+    answer = hello["answer"]
     if agent:
-        answer += "\n" + jeju(
-            "저는 이 리포트와 연결된 AI 상담원이에요. 물어보시면 공공데이터를 찾고 다시 계산해서 답하고, "
-            "조건이 달라지면 리포트 수정을 제안해요."
+        intro = jeju(
+            "저는 이 리포트와 연결된 AI Agent예요. 물어보시면 공공데이터를 찾고 다시 계산해서 답하고, "
+            "조건이 달라지면 리포트 수정을 제안해요.\n"
+            '예) "차 없이 두 달이면 어디가 좋아?" · "애월이랑 한림 비교해줘" · "아이랑 갈 건데 소아과 가까운 데는?"'
         )
+        answer = answer.split("\n")[0] + "\n" + intro
     return {
         "type": "done",
         "mode": "greeting",

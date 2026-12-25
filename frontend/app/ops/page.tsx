@@ -27,8 +27,8 @@ export default async function OpsPage() {
     ["뺀 줄", `${num(o.lines_dropped)}줄`],
   ];
   return (
-    <main className="mx-auto max-w-[1220px] px-5 py-10">
-      <h1 className="font-voice text-[32px]">상담 운영 현황</h1>
+    <main className="wrap page">
+      <h1 className="text-[32px]">상담 운영 현황</h1>
       <p className="mt-1 text-soft">최근 7일 동안 돌몽이가 근거 있는 답을 했는지 봐요. 질문과 답의 글은 저장하지 않아요.</p>
       <dl className="mt-6 grid grid-cols-2 border-t-2 border-rule sm:grid-cols-4">
         {facts.map(([k, v]) => (
@@ -48,7 +48,7 @@ export default async function OpsPage() {
       <p className="mt-1">
         <b>{usd(o.spent_today_usd)}</b> 썼어요. {usd(o.daily_budget_usd)}에 닿으면 규칙으로만 답해요.
       </p>
-      <progress value={o.spent_today_usd} max={o.daily_budget_usd} aria-label="오늘 예산 사용량" className="mt-2 h-3 w-full max-w-xl accent-moss-fill" />
+      <progress value={o.spent_today_usd} max={o.daily_budget_usd} aria-label="오늘 예산 사용량" className="mt-2 h-3 w-full max-w-xl accent-moss" />
 
       <h2 className="mt-10 text-lg font-bold">단계별 AI 호출</h2>
       {o.stages.length === 0 ? (
