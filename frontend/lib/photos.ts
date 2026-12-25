@@ -2,20 +2,11 @@
 // CC BY-NC처럼 조건이 더 붙은 사진은 쓰지 않는다.
 export type Photo = { place: string; artist: string; license: string; file: string; src: string };
 
-const photo = (path: string, place: string, artist: string, license: string, width = 960): Photo => {
+const photo = (path: string, place: string, artist: string, license: string): Photo => {
   const file = path.split("/").pop()!;
-  return { place, artist, license, file, src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${width}px-${file}` };
+  return { place, artist, license, file, src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/960px-${file}` };
 };
 export const page = (p: Photo) => `https://commons.wikimedia.org/wiki/File:${p.file}`;
-
-const HERO: Photo[] = [
-  photo("f/f8/Seongsan,_Jeju_Island.jpg", "성산 마을", "Bernard Gagnon", "CC0", 1920),
-  photo("0/0e/Hamdeok_Beach.jpg", "함덕 해변", "Hong Da Hyeon", "CC0", 1920),
-  photo("c/ca/Sanbangsan_Mountain_01.jpg", "산방산과 마을", "Bernard Gagnon", "CC0", 1920),
-];
-
-/** 첫 화면 사진은 접속할 때마다 하나를 고른다. 서버에서 골라 넘기므로 브라우저와 어긋나지 않는다. */
-export const heroPhoto = () => HERO[Math.floor(Math.random() * HERO.length)];
 
 export const REGION_PHOTO: Record<string, Photo> = {
   jeju_new: photo("9/94/Yeon-dong_Jeju_City_Korea.jpg", "연동 일대", "제주특별자치도청", "공공누리 1유형"),

@@ -15,4 +15,4 @@
 - 계산식이나 문구를 바꿔 `tests/test_parity.py`가 실패하면, 일부러 바꾼 것만 `tests/parity.py`의 `CORRECTED`에 이유와 함께 적는다. `golden/`은 고치지 않는다.
 - `evals/baseline.json`은 품질이 좋아졌을 때만 갱신한다. 실제 모델 결과(`evals/results/`)를 손으로 만들지 않는다.
 - 제주어 규칙은 `consult/jeju.py`와 `frontend/lib/jeju.ts`를 함께 고치고 `scripts/jeju_cases.py`로 정답을 다시 만든다. 돌몽이가 하는 말에만 쓴다.
-- 화면은 공모전 디자인(색, 글꼴, 배치, 흐름, 말투)을 지킨다. 새로 디자인하지 않는다. 고칠 때는 docs/visibility.md의 기준을 따르고, 달라진 CSS는 `globals.css` 맨 아래 '2.0에서 더한 것'에 이유와 함께 적는다.
+- 화면은 공모전 디자인(색, 글꼴, 캐릭터, 흐름, 말투)을 지킨다. 새로 디자인하지 않는다. 짙은 단추는 '동네 찾기'와 대화 상자의 확인에만 쓴다. AI 그림(`public/scene`)은 계절 풍경과 하루 시간대에만 쓰고, 동네 사진을 대신하거나 장소 이름 옆에 붙이지 않는다. 고칠 때는 docs/visibility.md의 기준을 따르고, 달라진 CSS는 `globals.css` 맨 아래 '2.0에서 더한 것'에 이유와 함께 적는다.

@@ -2,7 +2,7 @@
 
 import type { Conditions } from "@/lib/api";
 import { startMonths } from "@/lib/conditions";
-import { BUDGETS, DAYS, OPTIONS, POSE, PRIORITIES } from "@/lib/config";
+import { BUDGETS, DAYS, OPTIONS, PRIORITIES } from "@/lib/config";
 import { period, won } from "@/lib/text";
 import Icon from "./Icon";
 
@@ -30,7 +30,6 @@ export default function SearchBox({ value: c, onChange, onSubmit }: Props) {
         onSubmit();
       }}
     >
-      <img className="hero-dolmong" src={POSE.signature} alt="" />
       <div className="sf">
         <label htmlFor="f-month">출발</label>
         <select id="f-month" value={c.start_date} onChange={(e) => set({ start_date: e.target.value })}>

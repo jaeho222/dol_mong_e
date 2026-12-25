@@ -4,28 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import { type BudgetAlternatives, type Conditions, post, type Proposal, type Rehearsal, type Report } from "@/lib/api";
 import { defaults, merge, toQuery } from "@/lib/conditions";
 import { LOADER, POSE } from "@/lib/config";
-import type { Photo as PhotoInfo } from "@/lib/photos";
-import { summary } from "@/lib/text";
+import { monthOf, summary } from "@/lib/text";
 import BudgetOptions from "./BudgetOptions";
 import Consult from "./Consult";
 import JejuMap from "./JejuMap";
 import LiveNote, { type Before } from "./LiveNote";
 import Onboarding from "./Onboarding";
-import { Credit } from "./Photo";
 import RegionDetail from "./RegionDetail";
 import RegionList from "./RegionList";
 import SearchBox from "./SearchBox";
+import SeasonScene from "./SeasonScene";
 
 type Props = {
   initial: Report;
   initialSelected: string | null;
   initialRehearsal: Rehearsal | null;
-  photo: PhotoInfo;
   agent: boolean;
   forceOnboarding: boolean;
 };
 
-export default function Planner({ initial, initialSelected, initialRehearsal, photo, agent, forceOnboarding }: Props) {
+export default function Planner({ initial, initialSelected, initialRehearsal, agent, forceOnboarding }: Props) {
   const [form, setForm] = useState<Conditions>(initial.conditions);
   const [report, setReport] = useState(initial);
   const [before, setBefore] = useState<Before | null>(null);
@@ -119,7 +117,7 @@ export default function Planner({ initial, initialSelected, initialRehearsal, ph
     <>
       <main>
         <section className="hero">
-          <div className="hero-photo" style={{ backgroundImage: `url("${photo.src}")` }} />
+          <SeasonScene month={monthOf(form.start_date)} />
           <div className="wrap hero-in">
             <h1>
               돌몽이와 함께
@@ -136,11 +134,8 @@ export default function Planner({ initial, initialSelected, initialRehearsal, ph
             />
           </div>
           <p className="credit wrap">
-            <span>
-              <Credit photo={photo} />
-            </span>
+            <span>AI로 그린 풍경이에요. 출발 달에 따라 계절이 바뀌어요</span>
           </p>
-          <div className="hero-wall" aria-hidden />
         </section>
 
         <section className="wrap result" id="result" ref={result}>

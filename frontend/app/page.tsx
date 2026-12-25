@@ -1,7 +1,6 @@
 import Planner from "@/components/Planner";
 import { fromApi, type Health, type Rehearsal, type Report } from "@/lib/api";
 import { fromQuery } from "@/lib/conditions";
-import { heroPhoto } from "@/lib/photos";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const raw = await searchParams;
@@ -18,7 +17,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       initial={report}
       initialSelected={selected?.region_id ?? null}
       initialRehearsal={rehearsal}
-      photo={heroPhoto()}
       agent={health.agent}
       forceOnboarding={params.get("start") === "1"}
     />

@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>제주 AI·빅데이터 활용 AI Agent 개발 챌린지 출품작</p>
             <p>금액은 공공데이터와 시장 조사로 낸 추정치이며 실제 계약가와 다를 수 있어요.</p>
             <p>
-              데이터: 제주데이터허브, 제주빅데이터센터, 공공데이터포털. 사진: 위키미디어 공용(사진마다 작가와 라이선스 표기). 글꼴: 제주한라산체(제주특별자치도, SIL OFL 1.1)
+              데이터: 제주데이터허브, 제주빅데이터센터, 공공데이터포털. 사진: 위키미디어 공용(사진마다 작가와 라이선스 표기). 계절 풍경과 하루 일과 그림: AI로 만든 그림(Higgsfield). 글꼴: 제주한라산체(제주특별자치도, SIL OFL 1.1)
             </p>
             <p className="f-links">
               <Link href="/data">데이터와 계산식</Link>

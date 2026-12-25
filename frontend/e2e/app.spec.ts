@@ -121,3 +121,22 @@ test("보이는 글자는 13px보다 작지 않다", async ({ page }) => {
   );
   expect(small).toEqual([]);
 });
+
+test("출발 달을 바꾸면 첫 화면의 계절이 바뀌고, 찾기 창이 풍경 속 돌몽이를 가리지 않는다", async ({ page }) => {
+  await page.addInitScript(SEEN);
+  // 그림에서 돌몽이 발이 있는 높이(위에서부터의 비율)
+  for (const [month, season, feet] of [["04", "spring", 0.66], ["07", "summer", 0.56], ["10", "autumn", 0.76], ["01", "winter", 0.84]] as const) {
+    await page.goto(`/?start=2027-${month}&days=30`);
+    await expect(page.locator(`.scene.${season}`)).toHaveCount(1);
+    const gap = await page.evaluate((feet) => {
+      const img = document.querySelector<HTMLImageElement>(".scene img")!;
+      const box = img.getBoundingClientRect();
+      const height = Math.max(box.height, (box.width * 913) / 2156);
+      const crop = (parseFloat(getComputedStyle(img).objectPosition.split(" ")[1]) / 100) * (height - box.height);
+      return document.querySelector(".search")!.getBoundingClientRect().top - (box.top + feet * height - crop);
+    }, feet);
+    expect(gap, season).toBeGreaterThan(-2);
+  }
+  await page.locator("#f-month").selectOption({ label: "2027년 7월" });
+  await expect(page.locator(".scene.summer")).toHaveCount(1);
+});

@@ -68,8 +68,6 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ── 히어로 ── */
 .hero { position: relative; color: #fff; padding: 64px 0 40px; background: #3e5560; }
-.hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center 60%; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .48), rgb(0 0 0 / .12) 55%, rgb(0 0 0 / .2)); }
 .hero-in { position: relative; }
 .hero h1 { font-size: 36px; font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; text-shadow: 0 1px 8px rgb(0 0 0 / .25); }
 .credit { position: relative; margin-top: 14px; font-size: 13px; color: rgb(255 255 255 / .85); text-align: right; }
@@ -352,19 +350,14 @@ body.ob-open { overflow: hidden; }
 
 /* ── 밭담: 첫 화면 아래쪽과 문답 화면 바닥 ── */
 .hero { padding-bottom: 84px; overflow: hidden; }
-.hero-wall { position: absolute; left: 0; right: 0; bottom: -4px; height: 60px; background: url("/batdam.svg") repeat-x left bottom / auto 60px; pointer-events: none; }
 .search { position: relative; }
-.hero-dolmong { position: absolute; right: 28px; top: -112px; width: 120px; pointer-events: none; }  /* 검색바 위에 걸터앉은 돌몽이 */
 .credit { position: absolute; left: 0; right: 0; bottom: 64px; text-align: left; }
 .hero .wrap.hero-in { padding-right: 0; }
 .ob-stage { position: relative; display: grid; justify-items: center; width: min(300px, 100%); }
 .ob-stage .ob-pose.big { position: relative; z-index: 1; margin-bottom: -34px; }
 .ob-wall { width: 100%; height: 78px; background: url("/batdam.svg") repeat-x center bottom / auto 78px; }
-@media (max-width: 1040px) { .hero-dolmong { width: 100px; top: -92px; } }
 @media (max-width: 600px) {
   .hero { padding-bottom: 70px; }
-  .hero-wall { height: 46px; background-size: auto 46px; }
-  .hero-dolmong { width: 76px; top: -70px; right: 10px; }
   .credit { bottom: 50px; padding-left: 16px; }
   .hero h1 { font-size: 27px; padding-right: 64px; }
   .sec-head h2, .about h2 { font-size: 24px; }
@@ -546,7 +539,6 @@ a.rh-place:hover { background: var(--brand); color: #fff; }
   body.cs-docked .map-wrap { position: static; order: -1; }
   body.cs-docked .d-cols { grid-template-columns: 1fr; gap: 28px; }
   body.cs-docked .about { grid-template-columns: 1fr; gap: 24px; }
-  body.cs-docked .hero-dolmong { width: 100px; top: -92px; }
 }
 @media (min-width: 1501px) {
   body.cs-docked .d-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -744,9 +736,7 @@ a.rh-place:hover { background: var(--brand); color: #fff; }
 .map .label { pointer-events: none; }
 .map .n.first { fill: #23160a; }
 .map-lbl { fill: #5b6b4d; }
-/* 사진 위 글자: 밝은 사진이 걸려도 읽히게 글자 뒤에 어두운 바탕을 깐다 */
-.credit { color: #fff; bottom: 56px; }
-@media (max-width: 600px) { .credit { bottom: 41px; } .map-cap { padding-right: 60px; } }
+@media (max-width: 600px) { .map-cap { padding-right: 60px; } }
 .credit > span { padding: 3px 7px; border-radius: 4px; background: rgb(0 0 0 / .6); }
 .credit a:focus-visible, .hero h1 :focus-visible { outline-color: #fff; }
 /* 입력칸은 테두리가 보여야 어디에 쓰는지 안다. 초점은 색 변화만으로 알리지 않는다 */
@@ -783,6 +773,71 @@ html { scroll-padding-top: 80px; }
   .map .label { transform: scale(1.7); }
   .map-lbl { font-size: 24px; }
 }
+/* ── 첫 화면: 진짜 제주 풍경 속 돌몽이 ──
+   --scene은 풍경 높이다. 찾기 창은 풍경 아래쪽 70px만 덮고, 그 밑은 풍경 속 밭담에서 이어지는 돌담이다.
+   계절마다 돌몽이가 선 높이가 달라 object-position으로 맞춘다. 제목은 하늘 위의 짙은 글자다. */
+.hero { --scene: clamp(460px, 30vw, 600px); --lap: 70px; padding: 0 0 46px; color: var(--ink); background: #2a2928 url("/batdam.svg") repeat left calc(var(--scene) - 6px) / auto 64px; }
+.scene { position: absolute; inset: 0 0 auto; height: var(--scene); overflow: hidden; background: var(--sky); }
+.scene img { object-fit: cover; }
+.scene.spring { --sky: linear-gradient(90deg, #ccd7e5, #afc5de, #96b7d9); } .scene.spring img { object-position: 85% 30%; }
+.scene.summer { --sky: linear-gradient(90deg, #a3c7ea, #90bde6, #7fb1dd); } .scene.summer img { object-position: 85% 20%; }
+.scene.autumn { --sky: linear-gradient(90deg, #d3dde9, #bacde2, #a1beda); } .scene.autumn img { object-position: 80% 55%; }
+.scene.winter { --sky: linear-gradient(90deg, #b7cbe3, #9bbbdc, #88b2db); } .scene.winter img { object-position: 72% 86%; }
+.hero h1 { height: calc(var(--scene) - var(--lap)); padding-top: 30px; text-shadow: 0 0 14px rgb(255 255 255 / .55); }
+.search { margin-top: 0; }
+.credit { bottom: 14px; color: #fff; }
+.credit > span { padding: 3px 7px; border-radius: 4px; background: rgb(0 0 0 / .72); }
+/* 좁으면 풍경을 아래로 붙이고 위쪽은 같은 하늘색으로 이어, 제목이 산에 걸리지 않게 한다 */
+@media (max-width: 1040px) {
+  .hero { --scene: 480px; --lap: 50px; }
+  .scene img { top: auto !important; bottom: 0; height: max(380px, 42.35vw) !important; mask-image: linear-gradient(transparent, #000 70px); }
+}
+@media (min-width: 1200px) and (max-width: 1500px) {
+  body.cs-docked .hero { --scene: 480px; --lap: 50px; }
+  body.cs-docked .scene img { top: auto !important; bottom: 0; height: max(380px, calc((100vw - var(--cs-w)) * .4235)) !important; mask-image: linear-gradient(transparent, #000 70px); }
+}
+@media (max-width: 600px) {
+  .hero { --scene: 420px; --lap: 44px; padding-bottom: 44px; }
+  .scene img { height: 300px !important; }
+  .hero h1 { padding: 24px 0 0; }
+  .scene.spring img, .scene.summer img { object-position: 100% 0; }
+  .scene.autumn img { object-position: 91% 0; }
+  .scene.winter img { object-position: 71% 0; }
+}
+
+/* ── 하루 살아보기: 시간대 그림 ── */
+.rh-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; padding: 10px 0; }
+.rh-part + .rh-part { border-top: 1px solid var(--line); }
+.rh-part .rh-list { margin: 0; align-self: center; }
+.rh-scene { position: relative; min-height: 168px; border-radius: 6px; overflow: hidden; background: var(--land); }
+.rh-scene img { object-fit: cover; object-position: 50% 72%; }
+@media (max-width: 1040px) { .rh-part { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rh-scene { order: -1; min-height: 150px; } }
+@media (min-width: 1200px) and (max-width: 1500px) { body.cs-docked .rh-part { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); } }
+
+/* ── 단추 정리: 눈에 띄는 단추는 '동네 찾기' 하나. 나머지는 알약 모양, 그림자, 색 바탕을 뺀다 ── */
+.pchip { border-radius: 8px; border-color: transparent; background: var(--bg-2); }
+.pchip:hover { border-color: var(--field); }
+.pchip.on { background: var(--brand-tint); border-color: var(--brand); }
+.redo, .redo:hover { min-height: 44px; padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--ink-2); font-weight: 600; }
+.redo span { text-decoration: underline; text-underline-offset: 4px; }
+.redo:hover { color: var(--brand); }
+.cs-fab, .cs-fab:hover { padding: 4px 16px 4px 6px; border: 1px solid var(--field); border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / .14); transform: none; }
+.cs-fab img { width: 46px; height: 46px; border-radius: 0; }
+.cs-fab:hover { border-color: var(--brand); color: var(--brand-dark); }
+/* 휴대폰에서는 글 위를 덜 가리게 돌몽이만 남긴다. 이름은 화면낭독기가 읽는다 */
+@media (max-width: 600px) { .cs-fab, .cs-fab:hover { padding: 4px; } .cs-fab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.rh-tabs { padding: 0; border-radius: 0; background: none; gap: 18px; }
+.rh-tabs button { padding: 7px 2px; border-radius: 0; border-bottom: 3px solid transparent; }
+.rh-tabs button[aria-selected="true"] { background: none; color: var(--brand-dark); border-bottom-color: var(--brand); }
+.qr button { border-radius: 8px; }
+.cs-mode, .cs-mode.off { padding: 0; border: 0; background: none; }
+.cs-msgs .msg.note { border: 0; background: none; }
+/* 상자 안의 상자와 뜻 없는 그림자를 뺀다 */
+.map-wrap { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.map-pose { right: 6px; bottom: 22px; }
+.budget-alt > ul { gap: 10px 24px; }
+.budget-alt > ul > li { padding: 10px 0 0; border: 0; border-top: 1px solid #f3c9c2; border-radius: 0; background: none; }
+
 /* 첫 방문 문답을 <dialog>로 바꿔 키보드 초점이 뒤 화면으로 새지 않게 했다 */
 dialog.ob { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: inherit; }
 dialog.ob:not([open]) { display: none; }
